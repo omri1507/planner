@@ -119,7 +119,7 @@ export default function App() {
   const [screen, setScreen] = useState('login');
   const [tab, setTab] = useState('day');
   const [calView, setCalView] = useState('day');
-  const [selectedDay, setSelectedDay] = useState('א׳');
+  const [selectedDay] = useState('א׳');
   const [idInput, setIdInput] = useState('');
   const [smsCode, setSmsCode] = useState(['','','','']);
   const [messages, setMessages] = useState(messagesData);
@@ -142,7 +142,7 @@ export default function App() {
   const [showTrainings, setShowTrainings] = useState(false);
   const [selectedOrgEvent, setSelectedOrgEvent] = useState(null);
   const [selectedMsg, setSelectedMsg] = useState(null);
-  const [salaryForm, setSalaryForm] = useState({reform:'אופק חדש',seniority:'12',scope:'100%'});
+  const [salaryForm] = useState({reform:'אופק חדש',seniority:'12',scope:'100%'});
   const [contactFilter, setContactFilter] = useState('org');
 
   const showToast = (msg) => { setToastMsg(msg); setTimeout(() => setToastMsg(''), 2500); };
