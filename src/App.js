@@ -119,7 +119,8 @@ export default function App() {
   const [screen, setScreen] = useState('login');
   const [tab, setTab] = useState('day');
   const [calView, setCalView] = useState('day');
-  const [selectedDay] = useState('א׳');
+// eslint-disable-next-line no-unused-vars
+const [selectedDay] = useState('א׳');
   const [idInput, setIdInput] = useState('');
   const [smsCode, setSmsCode] = useState(['','','','']);
   const [messages, setMessages] = useState(messagesData);
@@ -142,6 +143,7 @@ export default function App() {
   const [showTrainings, setShowTrainings] = useState(false);
   const [selectedOrgEvent, setSelectedOrgEvent] = useState(null);
   const [selectedMsg, setSelectedMsg] = useState(null);
+  // eslint-disable-next-line no-unused-vars
   const [salaryForm] = useState({reform:'אופק חדש',seniority:'12',scope:'100%'});
   const [contactFilter, setContactFilter] = useState('org');
 
