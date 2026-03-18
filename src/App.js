@@ -1,328 +1,302 @@
 import { useState } from "react";
 
-const COLORS = {
-  primary: "#2D6A4F",
-  primaryLight: "#52B788",
-  primaryPale: "#D8F3DC",
-  accent: "#F4A261",
-  accentLight: "#FFE8D6",
-  bg: "#F8FAF9",
-  surface: "#FFFFFF",
-  surfaceAlt: "#F0F7F4",
-  text: "#1B2D27",
-  textMid: "#4A6B5E",
-  textLight: "#8FA89F",
-  border: "#D8E8E2",
-  danger: "#E63946",
-  warning: "#F4A261",
-  success: "#52B788",
-  purple: "#7B6CF6",
-  purpleLight: "#EDE9FF",
-  blue: "#3A86FF",
-  blueLight: "#E3EEFF",
+const C = {
+  blue:'#1565A8',blueDark:'#0d4f8a',blueLight:'#e3eef8',
+  orange:'#E8840A',orangeLight:'#fef3e2',
+  green:'#5A9E2F',greenLight:'#edf6e3',
+  text:'#1a2a3a',textMid:'#4a6b8a',textLight:'#8aa4be',
+  border:'#e0e8f0',bg:'#f5f7fa',white:'white',
+  red:'#d93025',redLight:'#fdecea',
+  purple:'#6b4fcf',purpleLight:'#eeebfb',
+  fb:'#1877F2',fbLight:'#e7f0fd',
+  ig:'#C13584',igLight:'#fce8f5',
 };
 
-const mockData = {
-  user: { name: "יוסי כהן", branch: "תל אביב", sector: "יהודי", school: "תיכון אמי" },
-  todayEvents: [
-    { id: 1, time: "08:00", title: 'שיעור י׳2 אנגלית', place: 'כיתה 14', type: 'lesson', duration: 45 },
-    { id: 2, time: "10:30", title: 'ישיבת צוות', place: 'חדר מורים', type: 'meeting', duration: 60 },
-    { id: 3, time: "12:00", title: 'תזכורת: להכין מבחן', place: '', type: 'reminder', duration: 0 },
-    { id: 4, time: "13:30", title: 'מבחן בהיסטוריה', place: "כיתה ט׳1", type: 'test', duration: 90 },
-  ],
-  orgEvents: [
-    { id: 1, title: 'יום עיון ארצי', date: '18.3', place: 'תל אביב', type: 'conference', registered: false },
-    { id: 2, title: 'סדנת הערכה חלופית', date: '22.3', place: 'ירושלים', type: 'workshop', registered: true },
-    { id: 3, title: 'נופש חנוכה למורים', date: '24.12', place: 'ים המלח', type: 'vacation', registered: false },
-    { id: 4, title: 'יום משפחה', date: '5.4', place: 'פארק הירקון', type: 'family', registered: true },
-  ],
-  holidays: [
-    { title: 'פורים', start: '13.3', end: '14.3', daysLeft: 5 },
-    { title: 'ערב פסח', start: '12.4', end: '12.4', daysLeft: 35 },
-    { title: 'חופשת פסח', start: '13.4', end: '20.4', daysLeft: 36 },
-  ],
-  studentLists: [
-    { id: 1, name: "י׳2 אנגלית", subject: 'אנגלית', grade: "י׳", count: 31 },
-    { id: 2, name: "ט׳1 היסטוריה", subject: 'היסטוריה', grade: "ט׳", count: 28 },
-    { id: 3, name: "י׳1 אנגלית", subject: 'אנגלית', grade: "י׳", count: 29 },
-  ],
-  students: [
-    { id: 1, name: 'נועה לוי', score: 95, note: '' },
-    { id: 2, name: 'אורי כהן', score: 88, note: '' },
-    { id: 3, name: 'יעל מזרחי', score: 91, note: 'שיפור ניכר' },
-    { id: 4, name: 'דניאל אברהם', score: 76, note: 'צריך חיזוק' },
-    { id: 5, name: 'מיה שפירא', score: 82, note: '' },
-    { id: 6, name: 'תום לרנר', score: 79, note: '' },
-    { id: 7, name: 'שירה גבאי', score: 94, note: 'מצוינת' },
-    { id: 8, name: 'רועי נסים', score: 67, note: 'להתמקד יותר' },
-  ],
-  contacts: [
-    { id: 1, name: 'רונית לוי', role: 'רכזת סניף תל אביב', phone: '03-7654321', email: 'ronit@org.org.il', cat: 'org' },
-    { id: 2, name: 'אורי כהן', role: 'מוקד תמיכה', phone: '03-1234567', email: 'uri@org.org.il', cat: 'org' },
-    { id: 3, name: 'מירב שמעוני', role: 'מפקחת', phone: '04-9876543', email: 'merav@edu.gov.il', cat: 'edu' },
-    { id: 4, name: 'משה ישראלי', role: 'פקיד שכר', phone: '02-3456789', email: 'moshe@edu.gov.il', cat: 'edu' },
-  ],
-  messages: [
-    { id: 1, title: 'עדכון על פתיחת הרשמה', body: 'ההרשמה ליום העיון הארצי נפתחת ב-15.3. מוגבל ל-200 משתתפים!', date: '08.03', urgent: true, read: false },
-    { id: 2, title: 'שינוי בסדנת הערכה חלופית', body: 'מיקום הסדנה השתנה לאוניברסיטת ת"א, בניין גילמן.', date: '07.03', urgent: false, read: false },
-    { id: 3, title: 'לוח חופשות עדכני 2026', body: 'פורסם לוח החופשות המעודכן לשנת הלימודים תשפ"ו.', date: '01.03', urgent: false, read: true },
-  ],
+const APP_TAGLINE = 'שותפים איתך לדרך';
+
+function nameHTML(size, whiteMode) {
+  const nameColor = whiteMode ? 'white' : C.blue;
+  const plusSize = Math.round(size * 1.2);
+  const topOffset = Math.round(size * 0.06);
+  return `<span style="display:inline-flex;align-items:center;white-space:nowrap;line-height:1;"><span style="font-size:${size}px;font-weight:900;color:${nameColor};line-height:1;">יומן המורה</span><span style="font-size:${plusSize}px;font-weight:900;color:#E8840A;line-height:1;position:relative;top:${topOffset}px;">+</span></span>`;
+}
+
+const logoSVG = `<svg width="32" height="28" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg"><path d="M25 8 L8 40 L25 72" stroke="#00AEEF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M52 8 L35 40 L52 72" stroke="#F7941D" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M79 8 L62 40 L79 72" stroke="#8DC63F" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+
+const messagesData = [
+  { id:1, source:'org', title:'פתיחת הרשמה — יום עיון ארצי', body:'ההרשמה ליום העיון הארצי נפתחת ב-15.3. מוגבל ל-200 משתתפים!', date:'08.03', time:'09:15', read:false, urgent:true },
+  { id:2, source:'org', title:'שינוי מיקום — סדנת הערכה', body:'מיקום הסדנה השתנה לאוניברסיטת ת״א, בניין גילמן.', date:'07.03', time:'14:30', read:false, urgent:true },
+  { id:3, source:'facebook', title:'ארגון המורים הלאומי', body:'חברים יקרים, אנו שמחים להודיע על פתיחת שנת הלימודים החדשה! 🎒✨', date:'08.03', time:'10:00', read:false, likes:234, comments:45, img:true },
+  { id:4, source:'instagram', title:'irgun_hamorim@', body:'יום עיון מרתק בנושא הוראה דיגיטלית 📱 #מורים #חינוך', date:'07.03', time:'18:00', read:true, likes:512, comments:38, img:true },
+  { id:5, source:'org', title:'לוח חופשות תשפ״ו — עדכון', body:'פורסם לוח החופשות המעודכן לשנת הלימודים תשפ״ו.', date:'01.03', time:'11:00', read:true, urgent:false },
+];
+
+const todayItems = [
+  { id:1, time:'08:00', end:'08:45', title:'היסטוריה — י״א5', place:'כיתה 208', type:'lesson' },
+  { id:2, time:'09:00', end:'09:45', title:'היסטוריה — י״ב3', place:'כיתה 115', type:'lesson' },
+  { id:3, time:'10:00', end:'11:00', title:'ישיבת רכזים', place:'חדר המורים', type:'meeting' },
+  { id:4, time:'12:00', end:'12:00', title:'תזכורת: להגיש ציונים', place:'', type:'reminder' },
+  { id:5, time:'13:00', end:'14:30', title:'מבחן — ט״ז1', place:'כיתה 302', type:'test' },
+];
+
+const orgEventsData = [
+  { id:1, title:'יום עיון ארצי', date:'18.3', place:'תל אביב', type:'conference', reg:false },
+  { id:2, title:'סדנת הערכה חלופית', date:'22.3', place:'ירושלים', type:'workshop', reg:true },
+  { id:3, title:'נופש חנוכה', date:'24.12', place:'ים המלח', type:'vacation', reg:false },
+];
+
+const holidays = [
+  { title:'פורים', start:'13.3', end:'14.3', days:5 },
+  { title:'ערב פסח', start:'12.4', end:'12.4', days:35 },
+  { title:'חופשת פסח', start:'13.4', end:'20.4', days:36 },
+  { title:'ל״ג בעומר', start:'16.5', end:'16.5', days:60 },
+  { title:'שבועות', start:'2.6', end:'3.6', days:77 },
+  { title:'ראש השנה', start:'22.9', end:'24.9', days:189 },
+  { title:'יום כיפור', start:'1.10', end:'1.10', days:198 },
+  { title:'סוכות', start:'6.10', end:'13.10', days:203 },
+];
+
+const trainingsData = [
+  { id:1, title:'הוראה בעידן הבינה המלאכותית', org:'מכון מופ״ת', date:'25.3', hours:8, place:'אונ׳ תל אביב', registered:false, cat:'טכנולוגיה' },
+  { id:2, title:'הערכה חלופית בכיתה', org:'ארגון המורים', date:'5.4', hours:6, place:'מרכז פדגוגי ירושלים', registered:true, cat:'פדגוגיה' },
+  { id:3, title:'ניהול כיתה מאתגרת', org:'האוניברסיטה העברית', date:'28.4', hours:12, place:'הר הצופים', registered:false, cat:'ניהול כיתה' },
+];
+
+const contactsData = [
+  { id:1, name:'רונית לוי', role:'רכזת סניף תל אביב', phone:'03-7654321', cat:'org', initial:'ר' },
+  { id:2, name:'אורי כהן', role:'מוקד תמיכה', phone:'*3456', cat:'org', initial:'א' },
+  { id:3, name:'מיכל דוד', role:'מחלקת השתלמויות', phone:'03-5554321', cat:'org', initial:'מ' },
+  { id:4, name:'מירב שמעוני', role:'מפקחת אזורית', phone:'04-9876543', cat:'edu', initial:'מ' },
+  { id:5, name:'משה ישראלי', role:'פקיד שכר', phone:'02-3456789', cat:'edu', initial:'מ' },
+];
+
+const typeStyle = {
+  lesson:    {color:'#1565A8', bg:'#e3eef8', label:'שיעור', icon:'📚'},
+  meeting:   {color:'#6b4fcf', bg:'#eeebfb', label:'פגישה', icon:'👥'},
+  reminder:  {color:'#E8840A', bg:'#fef3e2', label:'תזכורת', icon:'🔔'},
+  test:      {color:'#d93025', bg:'#fdecea', label:'מבחן', icon:'✏️'},
+  conference:{color:'#1565A8', bg:'#e3eef8', label:'כנס', icon:'🎤'},
+  workshop:  {color:'#1565A8', bg:'#e3eef8', label:'סדנה', icon:'🛠️'},
+  vacation:  {color:'#E8840A', bg:'#fef3e2', label:'נופש', icon:'🏖️'},
 };
 
-const typeConfig = {
-  lesson: { color: COLORS.blue, bg: COLORS.blueLight, label: 'שיעור', icon: '📚' },
-  meeting: { color: COLORS.purple, bg: COLORS.purpleLight, label: 'פגישה', icon: '👥' },
-  reminder: { color: COLORS.warning, bg: COLORS.accentLight, label: 'תזכורת', icon: '🔔' },
-  test: { color: COLORS.danger, bg: '#FFE5E7', label: 'מבחן', icon: '✏️' },
-  org: { color: COLORS.primary, bg: COLORS.primaryPale, label: 'ארגון', icon: '🏢' },
-  holiday: { color: '#9C6B98', bg: '#F3E8F7', label: 'חופשה', icon: '🌟' },
-  personal: { color: COLORS.textMid, bg: COLORS.surfaceAlt, label: 'אישי', icon: '📌' },
-  conference: { color: COLORS.primary, bg: COLORS.primaryPale, label: 'כנס', icon: '🎤' },
-  workshop: { color: COLORS.blue, bg: COLORS.blueLight, label: 'סדנה', icon: '🛠️' },
-  vacation: { color: '#E76F51', bg: '#FDE8E0', label: 'נופש', icon: '🏖️' },
-  family: { color: '#E9C46A', bg: '#FEF9E7', label: 'משפחה', icon: '👨‍👩‍👧' },
-};
-
-const weekDays = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
-const weekDates = [8, 9, 10, 11, 12, 13, 14];
+const css = `
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Heebo',sans-serif; direction:rtl; background:#f5f7fa; }
+  .fade { animation:fadeIn 0.25s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+  .btn-main { background:#1565A8;color:white;border:none;border-radius:12px;padding:14px 20px;font-size:16px;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;width:100%;transition:all 0.2s; }
+  .btn-main:hover { background:#0d4f8a; }
+  .inp { width:100%;padding:13px 15px;border:1.5px solid #cdd8e8;border-radius:12px;font-size:15px;font-family:'Heebo',sans-serif;direction:rtl;background:white;color:#1a2a3a;outline:none;box-sizing:border-box; }
+  .inp:focus { border-color:#1565A8; }
+  .card { background:white;border-radius:16px;padding:15px;border:1px solid #e0e8f0;margin-bottom:10px; }
+  .tag { display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700; }
+  .chip { padding:6px 13px;border-radius:20px;font-size:12px;font-weight:700;border:1.5px solid #cdd8e8;background:white;cursor:pointer;font-family:'Heebo',sans-serif;color:#4a6b8a;white-space:nowrap; }
+  .chip.active { background:#e3eef8;border-color:#1565A8;color:#1565A8; }
+  .page-hdr { background:white;padding:13px 17px;border-bottom:1px solid #e0e8f0;display:flex;align-items:center;gap:10px; }
+  .back-btn { background:#f0f4f8;border:none;border-radius:9px;width:33px;height:33px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0; }
+  .sel { width:100%;padding:12px 15px;border:1.5px solid #cdd8e8;border-radius:12px;font-size:14px;font-family:'Heebo',sans-serif;direction:rtl;background:white;color:#1a2a3a;outline:none;box-sizing:border-box; }
+  .form-lbl { font-size:12px;font-weight:700;color:#5a7a9a;margin-bottom:6px;display:block; }
+  .toast { position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#1a2a3a;color:white;padding:10px 20px;border-radius:11px;font-size:13px;font-weight:600;z-index:300;font-family:'Heebo',sans-serif;white-space:nowrap;animation:fadeIn 0.3s ease; }
+  .sms-box { width:56px;height:56px;text-align:center;font-size:24px;font-weight:800;border:2px solid #cdd8e8;border-radius:13px;font-family:'Heebo',sans-serif;color:#1a2a3a;outline:none;background:white; }
+  .sms-box:focus { border-color:#1565A8; }
+  .bottom-nav { position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:white;border-top:1.5px solid #e0e8f0;display:flex;padding:7px 0 13px;z-index:100; }
+  .nav-it { flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:3px; }
+  .nav-ico { font-size:19px;line-height:1; }
+  .nav-lbl { font-size:10px;font-weight:700; }
+  .scr { overflow-y:auto;height:calc(100vh - 68px);padding-bottom:20px; }
+`;
 
 export default function App() {
-  const [screen, setScreen] = useState('login_id');
-  const [activeTab, setActiveTab] = useState('home');
+  const [screen, setScreen] = useState('login');
+  const [tab, setTab] = useState('day');
   const [calView, setCalView] = useState('day');
-  const [selectedEvent, setSelectedEvent] = useState(null);
-  const [selectedList, setSelectedList] = useState(null);
-  const [showAddEvent, setShowAddEvent] = useState(false);
-  const [showAddTest, setShowAddTest] = useState(false);
-  const [showGrades, setShowGrades] = useState(false);
-  const [selectedOrgEvent, setSelectedOrgEvent] = useState(null);
-  const [showCalcResult, setShowCalcResult] = useState(false);
   const [idInput, setIdInput] = useState('');
-  const [smsCode, setSmsCode] = useState(['', '', '', '']);
-  const [orgEvents, setOrgEvents] = useState(mockData.orgEvents);
-  const [messages, setMessages] = useState(mockData.messages);
-  const [grades, setGrades] = useState(mockData.students.map(s => ({ ...s })));
-  const [salaryForm, setSalaryForm] = useState({ reform: 'אופק חדש', seniority: '12', scope: '100%', role: 'ללא' });
-  const [toast, setToast] = useState('');
+  const [smsCode, setSmsCode] = useState(['','','','']);
+  const [messages, setMessages] = useState(messagesData);
+  const [msgFilter, setMsgFilter] = useState('all');
+  const [orgEvents, setOrgEvents] = useState(orgEventsData);
+  const [trainings, setTrainings] = useState(trainingsData);
+  const [grades, setGrades] = useState([
+    {id:1,name:'נועה לוי',score:95,note:''},
+    {id:2,name:'אורי כהן',score:88,note:''},
+    {id:3,name:'יעל מזרחי',score:91,note:'שיפור ניכר'},
+    {id:4,name:'דניאל אברהם',score:76,note:'צריך חיזוק'},
+    {id:5,name:'מיה שפירא',score:82,note:''},
+  ]);
+  const [toastMsg, setToastMsg] = useState('');
+  const [showAddEvent, setShowAddEvent] = useState(false);
+  const [showGrades, setShowGrades] = useState(false);
+  const [showCalcResult, setShowCalcResult] = useState(false);
+  const [showHolidays, setShowHolidays] = useState(false);
+  const [showContacts, setShowContacts] = useState(false);
+  const [showTrainings, setShowTrainings] = useState(false);
+  const [selectedOrgEvent, setSelectedOrgEvent] = useState(null);
+  const [selectedMsg, setSelectedMsg] = useState(null);
+  const [salaryForm] = useState({reform:'אופק חדש',seniority:'12',scope:'100%'});
+  const [contactFilter, setContactFilter] = useState('org');
 
-  const css = `
-    @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    .fade-in { animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .btn-primary { background: ${COLORS.primary}; color: white; border: none; border-radius: 14px; padding: 16px 24px; font-size: 17px; font-weight: 700; font-family: 'Heebo', sans-serif; cursor: pointer; width: 100%; transition: all 0.2s; }
-    .btn-primary:hover { background: #1F5038; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(45,106,79,0.35); }
-    .btn-secondary { background: transparent; color: ${COLORS.primary}; border: 2px solid ${COLORS.primary}; border-radius: 14px; padding: 14px 24px; font-size: 16px; font-weight: 600; font-family: 'Heebo', sans-serif; cursor: pointer; width: 100%; transition: all 0.2s; }
-    .input-field { width: 100%; padding: 16px 18px; border: 2px solid ${COLORS.border}; border-radius: 14px; font-size: 18px; font-family: 'Heebo', sans-serif; direction: rtl; background: white; color: ${COLORS.text}; transition: border 0.2s; outline: none; }
-    .input-field:focus { border-color: ${COLORS.primaryLight}; }
-    .card { background: white; border-radius: 20px; padding: 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-    .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-    .bottom-nav { position: absolute; bottom: 0; right: 0; left: 0; background: white; border-top: 1px solid ${COLORS.border}; display: flex; padding: 8px 0 12px; z-index: 100; }
-    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px; transition: all 0.15s; }
-    .nav-icon { font-size: 22px; line-height: 1; }
-    .nav-label { font-size: 11px; font-weight: 600; color: ${COLORS.textLight}; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .section-title { font-size: 17px; font-weight: 800; color: ${COLORS.text}; }
-    .see-all { font-size: 13px; color: ${COLORS.primaryLight}; font-weight: 600; cursor: pointer; background: none; border: none; font-family: 'Heebo', sans-serif; }
-    .chip { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; border: 1.5px solid ${COLORS.border}; background: white; cursor: pointer; font-family: 'Heebo', sans-serif; transition: all 0.15s; color: ${COLORS.textMid}; }
-    .chip.active { background: ${COLORS.primaryPale}; border-color: ${COLORS.primaryLight}; color: ${COLORS.primary}; }
-    .timeline-item { display: flex; gap: 14px; padding: 10px; border-bottom: 1px solid ${COLORS.border}; cursor: pointer; transition: background 0.15s; border-radius: 8px; }
-    .timeline-item:hover { background: ${COLORS.surfaceAlt}; }
-    .timeline-time { font-size: 13px; font-weight: 700; color: ${COLORS.textMid}; min-width: 44px; padding-top: 2px; }
-    .timeline-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
-    .event-title { font-size: 15px; font-weight: 700; color: ${COLORS.text}; }
-    .event-sub { font-size: 13px; color: ${COLORS.textLight}; margin-top: 2px; }
-    .page-header { background: white; padding: 16px 20px 14px; border-bottom: 1px solid ${COLORS.border}; display: flex; align-items: center; gap: 12px; }
-    .back-btn { background: ${COLORS.surfaceAlt}; border: none; border-radius: 10px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; flex-shrink: 0; }
-    .page-title { font-size: 18px; font-weight: 800; color: ${COLORS.text}; }
-    .form-group { margin-bottom: 18px; }
-    .form-label { font-size: 14px; font-weight: 700; color: ${COLORS.textMid}; margin-bottom: 8px; display: block; }
-    .select-field { width: 100%; padding: 14px 18px; border: 2px solid ${COLORS.border}; border-radius: 14px; font-size: 16px; font-family: 'Heebo', sans-serif; direction: rtl; background: white; color: ${COLORS.text}; outline: none; }
-    .select-field:focus { border-color: ${COLORS.primaryLight}; }
-    .toast { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); background: ${COLORS.text}; color: white; padding: 12px 24px; border-radius: 14px; font-size: 14px; font-weight: 600; z-index: 200; animation: fadeIn 0.3s ease; font-family: 'Heebo', sans-serif; white-space: nowrap; }
-  `;
+  const showToast = (msg) => { setToastMsg(msg); setTimeout(() => setToastMsg(''), 2500); };
+  const goTo = (s) => { setScreen(s); resetSubs(); };
+  const switchTab = (t) => { setTab(t); resetSubs(); };
+  const resetSubs = () => { setShowAddEvent(false); setShowGrades(false); setShowCalcResult(false); setShowHolidays(false); setShowContacts(false); setShowTrainings(false); setSelectedOrgEvent(null); setSelectedMsg(null); };
 
-  const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(''), 2500); };
-  const goTo = (s) => setScreen(s);
-
-  if (screen === 'login_id') return (
-    <div style={{ fontFamily: "'Heebo', sans-serif", direction: 'rtl', minHeight: '100vh', background: 'linear-gradient(160deg, #D8F3DC 0%, #F8FAF9 50%, #E3EEFF 100%)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 32 }} className="fade-in">
-      <style>{css}</style>
-      <div style={{ marginBottom: 40, textAlign: 'center' }}>
-        <div style={{ width: 80, height: 80, background: 'linear-gradient(135deg, #2D6A4F, #52B788)', borderRadius: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', fontSize: 36, boxShadow: '0 8px 32px rgba(45,106,79,0.3)' }}>📅</div>
-        <h1 style={{ fontSize: 28, fontWeight: 900, color: COLORS.text, marginBottom: 8 }}>היומן הדיגיטלי</h1>
-        <p style={{ fontSize: 16, color: COLORS.textMid }}>כל מה שחשוב למורה במקום אחד</p>
+  const nameBar = (subtitle) => (
+    <div style={{display:'flex',alignItems:'center',gap:9}}>
+      <div dangerouslySetInnerHTML={{__html:logoSVG}} style={{flexShrink:0,display:'flex'}}/>
+      <div>
+        <div dangerouslySetInnerHTML={{__html:nameHTML(14,false)}}/>
+        <div style={{fontSize:10,color:'#8aa4be'}}>{subtitle||APP_TAGLINE}</div>
       </div>
-      <div style={{ width: '100%', maxWidth: 360, background: 'white', borderRadius: 24, padding: 28, boxShadow: '0 4px 32px rgba(0,0,0,0.08)' }}>
-        <div className="form-group">
-          <label className="form-label">תעודת זהות</label>
-          <input className="input-field" type="tel" placeholder="הזן מספר ת״ז" value={idInput} onChange={e => setIdInput(e.target.value)} style={{ textAlign: 'center', fontSize: 22, letterSpacing: 4 }} />
-        </div>
-        <button className="btn-primary" onClick={() => idInput.length >= 5 ? goTo('login_sms') : showToast('נא להזין תעודת זהות תקינה')}>שלחו לי קוד</button>
-        <p style={{ textAlign: 'center', marginTop: 16, fontSize: 13, color: COLORS.textLight }}>נשלח קוד למספר הנייד הרשום</p>
-        <button style={{ background: 'none', border: 'none', color: COLORS.primaryLight, fontSize: 14, fontWeight: 600, cursor: 'pointer', display: 'block', margin: '12px auto 0', fontFamily: "'Heebo', sans-serif" }} onClick={() => showToast('קישור נשלח לנייד שלך')}>קיבלתי קישור אישי</button>
-      </div>
-      {toast && <div className="toast">{toast}</div>}
     </div>
   );
 
-  if (screen === 'login_sms') return (
-    <div style={{ fontFamily: "'Heebo', sans-serif", direction: 'rtl', minHeight: '100vh', background: 'linear-gradient(160deg, #D8F3DC 0%, #F8FAF9 50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 32, position: 'relative' }} className="fade-in">
+  if (screen==='login') return (
+    <div className="fade" style={{minHeight:'100vh',background:'linear-gradient(160deg,#ddeeff,#f5f7fa 55%,#e8f5e8)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:28,fontFamily:"'Heebo',sans-serif",direction:'rtl'}}>
       <style>{css}</style>
-      <button style={{ position: 'absolute', top: 20, right: 20, background: COLORS.surfaceAlt, border: 'none', borderRadius: 10, width: 36, height: 36, cursor: 'pointer', fontSize: 18 }} onClick={() => goTo('login_id')}>←</button>
-      <div style={{ textAlign: 'center', marginBottom: 36 }}>
-        <div style={{ fontSize: 56, marginBottom: 16 }}>📱</div>
-        <h2 style={{ fontSize: 24, fontWeight: 900, color: COLORS.text, marginBottom: 8 }}>אימות בקוד SMS</h2>
-        <p style={{ fontSize: 14, color: COLORS.textMid }}>קוד נשלח לנייד שלך</p>
+      <div style={{textAlign:'center',marginBottom:28}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:12,marginBottom:8}}>
+          <div dangerouslySetInnerHTML={{__html:logoSVG}} style={{flexShrink:0,display:'flex'}}/>
+          <div style={{textAlign:'right'}}>
+            <div dangerouslySetInnerHTML={{__html:nameHTML(26,false)}}/>
+            <div style={{fontSize:12,color:'#4a6b8a'}}>{APP_TAGLINE}</div>
+          </div>
+        </div>
       </div>
-      <div style={{ display: 'flex', gap: 12, marginBottom: 32, direction: 'ltr' }}>
-        {[0,1,2,3].map(i => (
-          <input key={i} type="tel" maxLength={1} value={smsCode[i]} onChange={e => { const n=[...smsCode]; n[i]=e.target.value; setSmsCode(n); }}
-            style={{ width: 64, height: 64, textAlign: 'center', fontSize: 28, fontWeight: 800, border: `2px solid ${smsCode[i] ? COLORS.primaryLight : COLORS.border}`, borderRadius: 16, fontFamily: "'Heebo',sans-serif", color: COLORS.text, outline: 'none', background: 'white' }} />
+      <div style={{width:'100%',background:'white',borderRadius:20,padding:24,border:'1px solid #e0e8f0'}}>
+        <div style={{marginBottom:16}}>
+          <label className="form-lbl">תעודת זהות</label>
+          <input className="inp" type="tel" placeholder="הזן מספר ת״ז" value={idInput} onChange={e=>setIdInput(e.target.value)} style={{textAlign:'center',fontSize:20,letterSpacing:3}}/>
+        </div>
+        <button className="btn-main" onClick={()=>idInput.length>=5?goTo('sms'):showToast('נא להזין תעודת זהות תקינה')}>שלחו לי קוד</button>
+        <p style={{textAlign:'center',marginTop:12,fontSize:12,color:'#8aa4be'}}>נשלח קוד אימות לנייד הרשום</p>
+        <button style={{background:'none',border:'none',color:'#1565A8',fontSize:13,fontWeight:600,cursor:'pointer',display:'block',margin:'8px auto 0',fontFamily:"'Heebo',sans-serif"}} onClick={()=>showToast('קישור נשלח לנייד שלך')}>קיבלתי קישור אישי</button>
+      </div>
+      {toastMsg && <div className="toast">{toastMsg}</div>}
+    </div>
+  );
+
+  if (screen==='sms') return (
+    <div className="fade" style={{minHeight:'100vh',background:'linear-gradient(160deg,#ddeeff,#f5f7fa)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:28,position:'relative',fontFamily:"'Heebo',sans-serif",direction:'rtl'}}>
+      <style>{css}</style>
+      <button className="back-btn" onClick={()=>goTo('login')} style={{position:'absolute',top:20,right:20}}>←</button>
+      <div style={{textAlign:'center',marginBottom:8}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:10,marginBottom:18}}>
+          <div dangerouslySetInnerHTML={{__html:logoSVG}} style={{flexShrink:0,display:'flex'}}/>
+          <div dangerouslySetInnerHTML={{__html:nameHTML(20,false)}}/>
+        </div>
+        <div style={{fontSize:20,fontWeight:800,color:'#1a2a3a',marginBottom:5}}>אימות בקוד SMS</div>
+        <p style={{fontSize:13,color:'#4a6b8a'}}>קוד נשלח לנייד שלך</p>
+      </div>
+      <div style={{display:'flex',gap:10,margin:'22px 0',direction:'ltr'}}>
+        {[0,1,2,3].map(i=>(
+          <input key={i} className="sms-box" maxLength={1} type="tel" value={smsCode[i]}
+            onChange={e=>{const n=[...smsCode];n[i]=e.target.value;setSmsCode(n);}}
+            style={{borderColor:smsCode[i]?'#1565A8':'#cdd8e8'}}/>
         ))}
       </div>
-      <button className="btn-primary" style={{ maxWidth: 280 }} onClick={() => goTo('home')}>כניסה למערכת</button>
-      <button style={{ background: 'none', border: 'none', color: COLORS.primaryLight, fontSize: 14, fontWeight: 600, cursor: 'pointer', marginTop: 20, fontFamily: "'Heebo', sans-serif" }} onClick={() => showToast('קוד חדש נשלח!')}>לא קיבלת? שלח שוב</button>
-      {toast && <div className="toast">{toast}</div>}
+      <button className="btn-main" style={{maxWidth:260}} onClick={()=>goTo('main')}>כניסה למערכת</button>
+      <button style={{background:'none',border:'none',color:'#1565A8',fontSize:13,fontWeight:600,cursor:'pointer',marginTop:14,fontFamily:"'Heebo',sans-serif"}} onClick={()=>showToast('קוד חדש נשלח!')}>לא קיבלת? שלח שוב</button>
+      {toastMsg && <div className="toast">{toastMsg}</div>}
     </div>
   );
 
-  // Main app
+  const showNav = !showAddEvent&&!showGrades&&!showCalcResult&&!showHolidays&&!showContacts&&!showTrainings&&!selectedOrgEvent&&!selectedMsg;
+  const unread = messages.filter(m=>!m.read).length;
+  const navItems = [
+    {id:'day',icon:'📅',label:'היום'},
+    {id:'calendar',icon:'🗓️',label:'יומן'},
+    {id:'events',icon:'🎤',label:'אירועים'},
+    {id:'messages',icon:'📣',label:'הודעות',badge:unread},
+    {id:'more',icon:'☰',label:'עוד'},
+  ];
+
   const renderContent = () => {
-    if (selectedEvent) return renderEventDetail();
-    if (selectedList && showGrades) return renderGrades();
-    if (selectedList) return renderListDetail();
     if (showAddEvent) return renderAddEvent();
-    if (showAddTest) return renderAddTest();
-    if (selectedOrgEvent) return renderOrgEventDetail();
+    if (showGrades) return renderGrades();
     if (showCalcResult) return renderCalcResult();
-    switch (activeTab) {
-      case 'home': return renderHome();
-      case 'calendar': return renderCalendar();
-      case 'events': return renderOrgEvents();
-      case 'info': return renderInfoHub();
-      case 'more': return renderMore();
-      default: return renderHome();
-    }
+    if (showHolidays) return renderHolidays();
+    if (showContacts) return renderContacts();
+    if (showTrainings) return renderTrainings();
+    if (selectedOrgEvent) return renderOrgEventDetail();
+    if (selectedMsg) return renderMsgDetail();
+    if (tab==='day') return renderDay();
+    if (tab==='calendar') return renderCalendar();
+    if (tab==='events') return renderEvents();
+    if (tab==='messages') return renderMessages();
+    if (tab==='more') return renderMore();
   };
 
-  const renderHome = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div style={{ background: 'linear-gradient(135deg, #2D6A4F 0%, #52B788 100%)', padding: '28px 20px 24px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: -30, left: -30, width: 120, height: 120, background: 'rgba(255,255,255,0.08)', borderRadius: '50%' }} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative' }}>
-          <div>
-            <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 14, marginBottom: 4 }}>יום ראשון | 8 במרץ 2026</p>
-            <h1 style={{ color: 'white', fontSize: 26, fontWeight: 900 }}>שלום יוסי 👋</h1>
-            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, marginTop: 4 }}>תיכון אמי | תל אביב</p>
+  const renderDay = () => (
+    <div>
+      <div style={{background:'linear-gradient(135deg,#1565A8,#1e7fd4)',padding:'15px 17px 13px',overflow:'hidden',position:'relative'}}>
+        <div style={{position:'absolute',top:-25,left:-25,width:110,height:110,background:'rgba(255,255,255,0.06)',borderRadius:'50%'}}/>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',position:'relative'}}>
+          <div style={{display:'flex',alignItems:'center',gap:9}}>
+            <div dangerouslySetInnerHTML={{__html:logoSVG}} style={{flexShrink:0,display:'flex'}}/>
+            <div>
+              <div dangerouslySetInnerHTML={{__html:nameHTML(15,true)}}/>
+              <div style={{fontSize:10,color:'rgba(255,255,255,0.7)'}}>{APP_TAGLINE}</div>
+            </div>
           </div>
-          <div style={{ position: 'relative', cursor: 'pointer' }}>
-            <div style={{ width: 42, height: 42, background: 'rgba(255,255,255,0.2)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>🔔</div>
-            <div style={{ position: 'absolute', top: 2, right: 2, width: 12, height: 12, background: COLORS.danger, borderRadius: '50%', border: '2px solid #2D6A4F' }} />
+          <div style={{textAlign:'left'}}>
+            <div style={{fontSize:12,color:'rgba(255,255,255,0.9)',fontWeight:700}}>יום ראשון</div>
+            <div style={{fontSize:11,color:'rgba(255,255,255,0.8)'}}>ד׳ באדר תשפ״ו</div>
+            <div style={{fontSize:10,color:'rgba(255,255,255,0.65)'}}>17.3.2026</div>
           </div>
+        </div>
+        <div style={{marginTop:10,background:'rgba(255,255,255,0.14)',borderRadius:9,padding:'7px 12px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <span style={{color:'white',fontSize:13,fontWeight:700}}>שלום, יוסי 👋</span>
+          <span style={{color:'rgba(255,255,255,0.8)',fontSize:11}}>תיכון אמי | ת״א</span>
         </div>
       </div>
-      <div style={{ padding: '16px 16px 0' }}>
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-header">
-            <span className="section-title">היום שלי</span>
-            <button className="see-all" onClick={() => { setActiveTab('calendar'); setCalView('day'); }}>לכל היומן ›</button>
+      <div className="scr" style={{padding:'13px 15px 90px'}}>
+        <div className="card" style={{borderRight:'4px solid #E8840A',marginBottom:12}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
+            <span style={{fontSize:13,fontWeight:800,color:'#1a2a3a'}}>⏰ האירוע הבא</span>
+            <span style={{fontSize:11,color:'#8aa4be'}}>בעוד 2:15 שעות</span>
           </div>
-          {mockData.todayEvents.map(ev => {
-            const tc = typeConfig[ev.type] || typeConfig.personal;
-            return (
-              <div key={ev.id} className="timeline-item" onClick={() => setSelectedEvent(ev)}>
-                <span className="timeline-time">{ev.time}</span>
-                <div className="timeline-dot" style={{ background: tc.color }} />
-                <div style={{ flex: 1 }}>
-                  <div className="event-title">{ev.title}</div>
-                  {ev.place && <div className="event-sub">📍 {ev.place}</div>}
-                </div>
-                <span className="tag" style={{ background: tc.bg, color: tc.color }}>{tc.label}</span>
+          <div style={{fontSize:15,fontWeight:900,color:'#1a2a3a'}}>ישיבת רכזים</div>
+          <div style={{fontSize:12,color:'#4a6b8a',marginTop:2}}>10:00 | חדר המורים</div>
+        </div>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+          <span style={{fontSize:14,fontWeight:800,color:'#1a2a3a'}}>לוח שעות — היום</span>
+          <button style={{background:'#1565A8',color:'white',border:'none',borderRadius:9,padding:'6px 13px',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>setShowAddEvent(true)}>+ הוסף</button>
+        </div>
+        <div className="card" style={{padding:10}}>
+          {todayItems.map((ev,i)=>{
+            const ts=typeStyle[ev.type]||typeStyle.lesson;
+            return <div key={ev.id} style={{display:'flex',gap:9,padding:'9px 6px',borderBottom:i<todayItems.length-1?'1px solid #e0e8f0':'none',borderRadius:7}}>
+              <div style={{minWidth:40,textAlign:'right'}}><div style={{fontSize:12,fontWeight:800,color:'#4a6b8a'}}>{ev.time}</div><div style={{fontSize:10,color:'#8aa4be'}}>{ev.end}</div></div>
+              <div style={{width:3,borderRadius:2,background:ts.color,minHeight:34,flexShrink:0}}/>
+              <div style={{flex:1,background:ts.bg,borderRadius:9,padding:'7px 11px'}}>
+                <div style={{fontSize:13,fontWeight:800,color:ts.color}}>{ev.title}</div>
+                {ev.place && <div style={{fontSize:11,color:'#8aa4be',marginTop:1}}>📍 {ev.place}</div>}
               </div>
-            );
+            </div>;
           })}
         </div>
-
-        <div className="card" style={{ marginBottom: 14, background: 'linear-gradient(135deg, #EDE9FF, #F3F0FF)', border: `1px solid ${COLORS.purpleLight}` }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <div>
-              <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.purple, marginBottom: 6 }}>⏰ האירוע הבא</div>
-              <div style={{ fontSize: 17, fontWeight: 800, color: COLORS.text }}>ישיבת צוות</div>
-              <div style={{ fontSize: 13, color: COLORS.textMid, marginTop: 4 }}>10:30 | חדר מורים</div>
-              <div style={{ fontSize: 12, color: COLORS.purple, fontWeight: 700, marginTop: 6 }}>בעוד 2:15 שעות</div>
-            </div>
-            <div style={{ background: COLORS.purple, borderRadius: 12, padding: '8px 14px', cursor: 'pointer' }} onClick={() => setSelectedEvent(mockData.todayEvents[1])}>
-              <span style={{ color: 'white', fontSize: 13, fontWeight: 700 }}>פרטים</span>
-            </div>
+        <div className="card" style={{marginTop:10,background:'linear-gradient(135deg,#fff8ec,#fff3e0)',borderColor:'#f5d99a'}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+            <span style={{fontSize:13,fontWeight:800,color:'#E8840A'}}>⭐ חופשות קרובות</span>
+            <button style={{background:'none',border:'none',color:'#1565A8',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>setShowHolidays(true)}>לכל הלוח ›</button>
           </div>
-        </div>
-
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-header">
-            <span className="section-title">אירועי ארגון קרובים</span>
-            <button className="see-all" onClick={() => setActiveTab('events')}>הכל ›</button>
-          </div>
-          {orgEvents.slice(0, 2).map(ev => {
-            const tc = typeConfig[ev.type] || typeConfig.org;
-            return (
-              <div key={ev.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: `1px solid ${COLORS.border}`, cursor: 'pointer' }} onClick={() => setSelectedOrgEvent(ev)}>
-                <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                  <div style={{ width: 40, height: 40, background: tc.bg, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18 }}>{tc.icon}</div>
-                  <div>
-                    <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.text }}>{ev.title}</div>
-                    <div style={{ fontSize: 12, color: COLORS.textLight }}>{ev.date} | {ev.place}</div>
-                  </div>
-                </div>
-                {ev.registered ? <span className="tag" style={{ background: COLORS.primaryPale, color: COLORS.primary }}>✓ נרשמת</span> : <span style={{ fontSize: 13, color: COLORS.primaryLight, fontWeight: 600 }}>פרטים ›</span>}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="card" style={{ marginBottom: 14, background: 'linear-gradient(135deg, #FEF9E7, #FFF3E0)' }}>
-          <div className="section-header">
-            <span className="section-title">⭐ חופשות קרובות</span>
-          </div>
-          {mockData.holidays.map((h, i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: i < mockData.holidays.length - 1 ? `1px solid rgba(0,0,0,0.06)` : 'none' }}>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.text }}>{h.title}</div>
-                <div style={{ fontSize: 12, color: COLORS.textLight }}>{h.start}{h.end !== h.start ? ` – ${h.end}` : ''}</div>
-              </div>
-              <div style={{ background: '#F4A261', color: 'white', borderRadius: 12, padding: '4px 12px', fontSize: 13, fontWeight: 800 }}>עוד {h.daysLeft} ימים</div>
+          {holidays.slice(0,3).map((h,i)=>(
+            <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'5px 0',borderBottom:i<2?'1px solid rgba(0,0,0,0.06)':'none'}}>
+              <div><div style={{fontSize:13,fontWeight:700,color:'#1a2a3a'}}>{h.title}</div><div style={{fontSize:10,color:'#8aa4be'}}>{h.start}{h.end!==h.start?` – ${h.end}`:''}</div></div>
+              <div style={{background:'#E8840A',color:'white',borderRadius:9,padding:'3px 9px',fontSize:11,fontWeight:800}}>עוד {h.days} ימים</div>
             </div>
           ))}
         </div>
-
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-title" style={{ marginBottom: 14 }}>כלים למורה</div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
-            {[
-              { icon: '⚖️', label: 'זכויות', action: () => setActiveTab('info') },
-              { icon: '💰', label: 'שכר', action: () => setActiveTab('info') },
-              { icon: '📞', label: 'אנשי קשר', action: () => setActiveTab('more') },
-            ].map((t, i) => (
-              <div key={i} style={{ background: COLORS.surfaceAlt, borderRadius: 14, padding: '14px 8px', textAlign: 'center', cursor: 'pointer' }} onClick={t.action}>
-                <div style={{ fontSize: 26, marginBottom: 6 }}>{t.icon}</div>
-                <div style={{ fontSize: 13, fontWeight: 700, color: COLORS.text }}>{t.label}</div>
+        <div className="card" style={{marginTop:10}}>
+          <div style={{fontSize:13,fontWeight:800,color:'#1a2a3a',marginBottom:10}}>כלים מהירים</div>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
+            {[{icon:'⚖️',label:'זכויות',act:()=>setShowCalcResult(true)},{icon:'💰',label:'שכר',act:()=>setShowCalcResult(true)},{icon:'🎓',label:'השתלמויות',act:()=>setShowTrainings(true)}].map((t,i)=>(
+              <div key={i} style={{background:'#f0f5fb',borderRadius:12,padding:'11px 6px',textAlign:'center',cursor:'pointer'}} onClick={t.act}>
+                <div style={{fontSize:20,marginBottom:3}}>{t.icon}</div>
+                <div style={{fontSize:12,fontWeight:700,color:'#1a2a3a'}}>{t.label}</div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-title" style={{ marginBottom: 14 }}>פעולות מהירות</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {[
-              { icon: '➕', label: 'הוסף אירוע', action: () => setShowAddEvent(true) },
-              { icon: '📚', label: 'הוסף שיעור', action: () => setShowAddEvent(true) },
-              { icon: '✏️', label: 'הוסף מבחן', action: () => setShowAddTest(true) },
-            ].map((a, i) => (
-              <button key={i} onClick={a.action} style={{ background: COLORS.surfaceAlt, border: `1.5px dashed ${COLORS.border}`, borderRadius: 14, padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer', fontFamily: "'Heebo', sans-serif" }}>
-                <span style={{ fontSize: 20 }}>{a.icon}</span>
-                <span style={{ fontSize: 15, fontWeight: 700, color: COLORS.text }}>{a.label}</span>
-              </button>
             ))}
           </div>
         </div>
@@ -330,542 +304,341 @@ export default function App() {
     </div>
   );
 
-  const renderCalendar = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div style={{ background: 'white', padding: '16px 20px', borderBottom: `1px solid ${COLORS.border}` }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 900, color: COLORS.text }}>יומן</h2>
-          <button onClick={() => setShowAddEvent(true)} style={{ background: COLORS.primary, color: 'white', border: 'none', borderRadius: 12, padding: '8px 16px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Heebo', sans-serif" }}>+ הוסף</button>
-        </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          {['day','week','month'].map(v => (
-            <button key={v} className={`chip ${calView===v?'active':''}`} onClick={() => setCalView(v)}>
-              {v==='day'?'יום':v==='week'?'שבוע':'חודש'}
-            </button>
-          ))}
-        </div>
-      </div>
-      {calView === 'day' && (
-        <div style={{ padding: '16px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-            <button style={{ background: COLORS.surfaceAlt, border: 'none', borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Heebo', sans-serif", color: COLORS.textMid }}>◀ אתמול</button>
-            <div style={{ textAlign: 'center' }}>
-              <div style={{ fontSize: 17, fontWeight: 800, color: COLORS.text }}>יום ראשון</div>
-              <div style={{ fontSize: 13, color: COLORS.textLight }}>8 במרץ 2026</div>
-            </div>
-            <button style={{ background: COLORS.surfaceAlt, border: 'none', borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Heebo', sans-serif", color: COLORS.textMid }}>מחר ▶</button>
+  const renderMessages = () => {
+    const filters=[{id:'all',label:'הכל'},{id:'org',label:'הארגון'},{id:'facebook',label:'פייסבוק'},{id:'instagram',label:'אינסטגרם'},{id:'urgent',label:'דחוף'}];
+    const filtered=msgFilter==='all'?messages:msgFilter==='urgent'?messages.filter(m=>m.urgent):messages.filter(m=>m.source===msgFilter);
+    const urgents=messages.filter(m=>m.urgent&&!m.read);
+    return (
+      <div>
+        <div style={{background:'white',padding:'13px 17px 11px',borderBottom:'1px solid #e0e8f0'}}>{nameBar('הודעות הארגון')}</div>
+        <div className="scr" style={{padding:'0 0 90px'}}>
+          {urgents.length>0 && <div style={{background:'#fdecea',padding:'11px 15px',borderBottom:'1px solid #f5c0bc'}}>
+            <div style={{fontSize:12,fontWeight:800,color:'#d93025',marginBottom:6}}>🚨 הודעות דחופות</div>
+            {urgents.map(m=>(
+              <div key={m.id} style={{background:'white',borderRadius:10,padding:'10px 12px',marginBottom:6,cursor:'pointer',borderRight:'3px solid #d93025'}} onClick={()=>{setMessages(messages.map(msg=>msg.id===m.id?{...msg,read:true}:msg));setSelectedMsg(m);}}>
+                <div style={{fontSize:13,fontWeight:800,color:'#1a2a3a'}}>{m.title}</div>
+                <div style={{fontSize:11,color:'#4a6b8a',marginTop:2}}>{m.body.substring(0,60)}...</div>
+              </div>
+            ))}
+          </div>}
+          <div style={{padding:'10px 14px 8px',display:'flex',gap:8,overflowX:'auto',borderBottom:'1px solid #e0e8f0'}}>
+            {filters.map(f=><button key={f.id} className={`chip ${msgFilter===f.id?'active':''}`} onClick={()=>setMsgFilter(f.id)}>{f.label}</button>)}
           </div>
-          <div style={{ background: 'white', borderRadius: 20, padding: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-            {mockData.todayEvents.map(ev => {
-              const tc = typeConfig[ev.type] || typeConfig.personal;
-              return (
-                <div key={ev.id} className="timeline-item" onClick={() => setSelectedEvent(ev)}>
-                  <span className="timeline-time">{ev.time}</span>
-                  <div style={{ width: 3, background: tc.color, borderRadius: 2, minHeight: 40 }} />
-                  <div style={{ background: tc.bg, borderRadius: 12, padding: '10px 14px', flex: 1 }}>
-                    <div style={{ fontSize: 14, fontWeight: 700, color: tc.color }}>{tc.icon} {ev.title}</div>
-                    {ev.place && <div style={{ fontSize: 12, color: COLORS.textLight, marginTop: 2 }}>📍 {ev.place}</div>}
+          <div style={{padding:'10px 14px'}}>
+            {filtered.map(m=>{
+              const isFb=m.source==='facebook',isIg=m.source==='instagram';
+              return <div key={m.id} style={{background:'white',borderRadius:14,marginBottom:10,overflow:'hidden',border:'1px solid #e0e8f0',cursor:'pointer',...(!m.read?{borderRight:'3px solid #1565A8'}:{})}} onClick={()=>{setMessages(messages.map(msg=>msg.id===m.id?{...msg,read:true}:msg));setSelectedMsg(m);}}>
+                <div style={{padding:'12px 14px'}}>
+                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:6}}>
+                    <div style={{display:'flex',alignItems:'center',gap:7}}>
+                      {!m.read && <div style={{width:7,height:7,borderRadius:'50%',background:'#1565A8',flexShrink:0}}/>}
+                      {isFb && <div style={{width:22,height:22,borderRadius:'50%',background:'#e7f0fd',display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,color:'#1877F2',fontWeight:800}}>f</div>}
+                      {isIg && <div style={{width:22,height:22,borderRadius:'50%',background:'#fce8f5',display:'flex',alignItems:'center',justifyContent:'center',fontSize:12,color:'#C13584',fontWeight:800}}>ig</div>}
+                      {!isFb&&!isIg && <div style={{width:22,height:22,borderRadius:'50%',background:'#e3eef8',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10}}>🏫</div>}
+                      <div>
+                        <div style={{fontSize:13,fontWeight:m.read?600:800,color:'#1a2a3a'}}>{m.title}</div>
+                        {m.urgent && <span className="tag" style={{background:'#fdecea',color:'#d93025',fontSize:10,marginTop:2}}>דחוף</span>}
+                      </div>
+                    </div>
+                    <div style={{textAlign:'left',flexShrink:0}}><div style={{fontSize:10,color:'#8aa4be'}}>{m.date}</div><div style={{fontSize:10,color:'#8aa4be'}}>{m.time}</div></div>
                   </div>
+                  {m.img && <div style={{background:isFb?'#e7f0fd':isIg?'#fce8f5':'#e3eef8',borderRadius:9,height:60,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:7,fontSize:24}}>{isFb?'📘':isIg?'📸':'🏫'}</div>}
+                  <div style={{fontSize:12,color:'#4a6b8a',lineHeight:1.55}}>{m.body}</div>
+                  {(m.likes||m.comments) && <div style={{display:'flex',gap:12,marginTop:7,paddingTop:7,borderTop:'1px solid #e0e8f0'}}>
+                    {m.likes && <span style={{fontSize:11,color:'#8aa4be'}}>👍 {m.likes}</span>}
+                    {m.comments && <span style={{fontSize:11,color:'#8aa4be'}}>💬 {m.comments}</span>}
+                  </div>}
                 </div>
-              );
+              </div>;
             })}
           </div>
         </div>
-      )}
-      {calView === 'week' && (
-        <div style={{ padding: '16px 20px' }}>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 16, overflowX: 'auto' }}>
-            {weekDays.map((d,i) => (
-              <div key={i} style={{ flex: '0 0 auto', textAlign: 'center', cursor: 'pointer' }}>
-                <div style={{ fontSize: 12, color: COLORS.textLight, marginBottom: 4 }}>{d}</div>
-                <div style={{ width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: i===0?COLORS.primary:'transparent', color: i===0?'white':COLORS.text, fontWeight: i===0?800:500, fontSize: 15 }}>{weekDates[i]}</div>
-              </div>
-            ))}
-          </div>
-          {['יום ראשון','יום שני','יום שלישי'].map((day,di) => (
-            <div key={di} style={{ background: 'white', borderRadius: 16, padding: 16, marginBottom: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-              <div style={{ fontSize: 14, fontWeight: 800, color: COLORS.textMid, marginBottom: 10 }}>{day}</div>
-              {mockData.todayEvents.slice(di, di+2).map(ev => {
-                const tc = typeConfig[ev.type]||typeConfig.personal;
-                return (
-                  <div key={ev.id} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '6px 0', borderBottom: `1px solid ${COLORS.border}`, cursor: 'pointer' }} onClick={() => setSelectedEvent(ev)}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: COLORS.textLight, minWidth: 38 }}>{ev.time}</span>
-                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: tc.color }} />
-                    <span style={{ fontSize: 14, fontWeight: 600, color: COLORS.text, flex: 1 }}>{ev.title}</span>
-                    <span className="tag" style={{ background: tc.bg, color: tc.color, fontSize: 11 }}>{tc.label}</span>
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      )}
-      {calView === 'month' && (
-        <div style={{ padding: '16px 20px' }}>
-          <div style={{ background: 'white', borderRadius: 20, padding: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4, marginBottom: 8 }}>
-              {weekDays.map(d => <div key={d} style={{ textAlign: 'center', fontSize: 12, fontWeight: 700, color: COLORS.textLight, padding: '4px 0' }}>{d}</div>)}
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4 }}>
-              {[...Array(31)].map((_,i) => {
-                const d = i+1;
-                const isToday = d===8;
-                const hasEvent = [8,10,15,18,22].includes(d);
-                return (
-                  <div key={i} style={{ aspectRatio:'1', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', borderRadius:10, background: isToday?COLORS.primary:'transparent', cursor:'pointer' }}>
-                    <span style={{ fontSize:14, fontWeight:isToday?800:400, color:isToday?'white':COLORS.text }}>{d}</span>
-                    {hasEvent && <div style={{ width:4, height:4, borderRadius:'50%', background:isToday?'rgba(255,255,255,0.7)':COLORS.primaryLight, marginTop:2 }} />}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+      </div>
+    );
+  };
 
-  const renderOrgEvents = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div style={{ background: 'white', padding: '16px 20px 12px', borderBottom: `1px solid ${COLORS.border}` }}>
-        <h2 style={{ fontSize: 20, fontWeight: 900, color: COLORS.text, marginBottom: 12 }}>אירועי הארגון</h2>
-        <div style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
-          {['הכל','כנסים','סדנאות','רווחה','נופשים'].map(f => (
-            <button key={f} className={`chip ${f==='הכל'?'active':''}`} style={{ flexShrink: 0 }}>{f}</button>
-          ))}
+  const renderMsgDetail = () => {
+    const m=selectedMsg,isFb=m.source==='facebook',isIg=m.source==='instagram';
+    return <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setSelectedMsg(null)}>←</button><span style={{fontSize:14,fontWeight:800,color:'#1a2a3a'}}>{m.title}</span></div>
+      <div className="scr" style={{padding:'16px 17px 40px'}}>
+        {m.img && <div style={{background:isFb?'#e7f0fd':isIg?'#fce8f5':'#e3eef8',borderRadius:14,height:140,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:14,fontSize:48}}>{isFb?'📘':isIg?'📸':'🏫'}</div>}
+        <p style={{fontSize:15,lineHeight:1.7,color:'#1a2a3a'}}>{m.body}</p>
+        <div style={{marginTop:12,fontSize:12,color:'#8aa4be'}}>{m.date} בשעה {m.time}</div>
+        {m.urgent && <div style={{marginTop:14,background:'#fdecea',borderRadius:12,padding:'12px 14px'}}><div style={{fontSize:13,fontWeight:700,color:'#d93025'}}>🚨 הודעה זו מסומנת כדחופה</div></div>}
+        <button className="btn-main" style={{marginTop:16}} onClick={()=>showToast('פותח במקור...')}>צפה בפוסט המקורי ↗</button>
+      </div>
+    </div>;
+  };
+
+  const renderCalendar = () => (
+    <div>
+      <div style={{background:'white',padding:'13px 17px 11px',borderBottom:'1px solid #e0e8f0'}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:10}}>
+          {nameBar()}
+          <button style={{background:'#1565A8',color:'white',border:'none',borderRadius:9,padding:'6px 13px',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>setShowAddEvent(true)}>+ הוסף</button>
+        </div>
+        <div style={{display:'flex',gap:7}}>
+          {['day','week','month'].map(v=><button key={v} className={`chip ${calView===v?'active':''}`} onClick={()=>setCalView(v)}>{v==='day'?'יום':v==='week'?'שבוע':'חודש'}</button>)}
         </div>
       </div>
-      <div style={{ padding: '16px 20px' }}>
-        {orgEvents.map(ev => {
-          const tc = typeConfig[ev.type]||typeConfig.org;
-          return (
-            <div key={ev.id} className="card" style={{ marginBottom: 12, cursor: 'pointer' }} onClick={() => setSelectedOrgEvent(ev)}>
-              <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-                <div style={{ width: 56, height: 56, background: tc.bg, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, flexShrink: 0 }}>{tc.icon}</div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <div style={{ fontSize: 16, fontWeight: 800, color: COLORS.text }}>{ev.title}</div>
-                    {ev.registered && <span className="tag" style={{ background: COLORS.primaryPale, color: COLORS.primary }}>✓ נרשמת</span>}
-                  </div>
-                  <div style={{ fontSize: 13, color: COLORS.textLight, marginTop: 4 }}>📅 {ev.date} | 📍 {ev.place}</div>
-                  <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-                    <button style={{ background: ev.registered?COLORS.surfaceAlt:COLORS.primary, color: ev.registered?COLORS.textMid:'white', border: 'none', borderRadius: 10, padding: '8px 16px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Heebo', sans-serif" }}
-                      onClick={e => { e.stopPropagation(); setOrgEvents(orgEvents.map(o => o.id===ev.id?{...o,registered:!o.registered}:o)); showToast(ev.registered?'ביטול הרשמה':'נרשמת בהצלחה! 🎉'); }}>
-                      {ev.registered?'בטל הרשמה':'הירשם'}
-                    </button>
-                    <button style={{ background: COLORS.surfaceAlt, color: COLORS.textMid, border: 'none', borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Heebo', sans-serif" }}
-                      onClick={e => { e.stopPropagation(); showToast('האירוע נוסף ליומן'); }}>+ יומן</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+      <div className="scr" style={{padding:'13px 15px 90px'}}>
+        {calView==='day' && <div>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}}>
+            <button style={{background:'#f0f4f8',border:'none',borderRadius:9,padding:'7px 11px',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif",color:'#4a6b8a'}}>◀ אתמול</button>
+            <div style={{textAlign:'center'}}><div style={{fontSize:14,fontWeight:800,color:'#1a2a3a'}}>יום ראשון</div><div style={{fontSize:11,color:'#8aa4be'}}>ד׳ אדר תשפ״ו | 17.3.2026</div></div>
+            <button style={{background:'#f0f4f8',border:'none',borderRadius:9,padding:'7px 11px',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif",color:'#4a6b8a'}}>מחר ▶</button>
+          </div>
+          <div className="card" style={{padding:10}}>
+            {todayItems.map((ev,i)=>{const ts=typeStyle[ev.type]||typeStyle.lesson;return<div key={ev.id} style={{display:'flex',gap:9,padding:'9px 6px',borderBottom:i<todayItems.length-1?'1px solid #e0e8f0':'none'}}><div style={{minWidth:40}}><div style={{fontSize:12,fontWeight:800,color:'#4a6b8a'}}>{ev.time}</div><div style={{fontSize:10,color:'#8aa4be'}}>{ev.end}</div></div><div style={{width:3,borderRadius:2,background:ts.color,minHeight:34,flexShrink:0}}/><div style={{flex:1,background:ts.bg,borderRadius:9,padding:'7px 11px'}}><div style={{fontSize:13,fontWeight:800,color:ts.color}}>{ts.icon} {ev.title}</div>{ev.place&&<div style={{fontSize:11,color:'#8aa4be',marginTop:1}}>📍 {ev.place}</div>}</div></div>;})}
+          </div>
+        </div>}
+        {calView==='month' && <div className="card">
+          <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:3,marginBottom:5}}>
+            {['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'].map(d=><div key={d} style={{textAlign:'center',fontSize:10,fontWeight:700,color:'#8aa4be',padding:'3px 0'}}>{d}</div>)}
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:3}}>
+            {[...Array(31)].map((_,i)=>{const d=i+1,isT=d===17,has=[3,5,8,10,14,17,18,22,25].includes(d);return<div key={i} style={{aspectRatio:'1',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',borderRadius:8,background:isT?'#1565A8':'transparent',cursor:'pointer'}}><span style={{fontSize:12,fontWeight:isT?800:400,color:isT?'white':'#1a2a3a'}}>{d}</span>{has&&<div style={{width:3,height:3,borderRadius:'50%',background:isT?'rgba(255,255,255,0.7)':'#1565A8',marginTop:1}}/>}</div>;})}
+          </div>
+        </div>}
       </div>
     </div>
   );
 
-  const renderInfoHub = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div style={{ background: 'white', padding: '16px 20px 14px', borderBottom: `1px solid ${COLORS.border}` }}>
-        <h2 style={{ fontSize: 20, fontWeight: 900, color: COLORS.text }}>מידע למורה</h2>
+  const renderEvents = () => (
+    <div>
+      <div style={{background:'white',padding:'13px 17px 11px',borderBottom:'1px solid #e0e8f0'}}>{nameBar('אירועי הארגון')}</div>
+      <div className="scr" style={{padding:'12px 14px 90px'}}>
+        {orgEvents.map(ev=>{const ts=typeStyle[ev.type]||{color:'#1565A8',bg:'#e3eef8',label:'אירוע',icon:'🎤'};return<div key={ev.id} className="card">
+          <div style={{display:'flex',gap:11}}>
+            <div style={{width:50,height:50,background:ts.bg,borderRadius:13,display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,flexShrink:0}}>{ts.icon}</div>
+            <div style={{flex:1}}>
+              <div style={{display:'flex',justifyContent:'space-between'}}><div style={{fontSize:14,fontWeight:800,color:'#1a2a3a'}}>{ev.title}</div>{ev.reg&&<span className="tag" style={{background:'#e3f5e9',color:'#2e7d46'}}>✓ נרשמת</span>}</div>
+              <div style={{fontSize:11,color:'#8aa4be',marginTop:3}}>📅 {ev.date} | 📍 {ev.place}</div>
+              <div style={{display:'flex',gap:7,marginTop:9}}>
+                <button style={{background:ev.reg?'#f0f4f8':'#1565A8',color:ev.reg?'#4a6b8a':'white',border:'none',borderRadius:8,padding:'7px 12px',fontSize:11,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>{setOrgEvents(orgEvents.map(o=>o.id===ev.id?{...o,reg:!o.reg}:o));showToast(ev.reg?'ביטול הרשמה':'נרשמת בהצלחה! 🎉');}}>{ev.reg?'בטל הרשמה':'הירשם'}</button>
+                <button style={{background:'#f0f4f8',color:'#4a6b8a',border:'none',borderRadius:8,padding:'7px 10px',fontSize:11,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>showToast('האירוע נוסף ליומן')}>+ יומן</button>
+                <button style={{background:ts.bg,color:ts.color,border:'none',borderRadius:8,padding:'7px 10px',fontSize:11,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>setSelectedOrgEvent(ev)}>פרטים</button>
+              </div>
+            </div>
+          </div>
+        </div>;})}
       </div>
-      <div style={{ padding: '16px 20px' }}>
-        <div style={{ background: 'white', borderRadius: 14, padding: '12px 16px', display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16, boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-          <span style={{ fontSize: 18 }}>🔍</span>
-          <input placeholder="חפש נושא..." style={{ border: 'none', outline: 'none', flex: 1, fontSize: 15, fontFamily: "'Heebo', sans-serif", direction: 'rtl', background: 'transparent', color: COLORS.text }} />
-        </div>
-        <div className="card" style={{ marginBottom: 14, background: 'linear-gradient(135deg, #D8F3DC, #B7E4C7)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
-            <div style={{ width: 52, height: 52, background: 'white', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26 }}>💰</div>
-            <div>
-              <div style={{ fontSize: 17, fontWeight: 800, color: COLORS.text }}>מחשבון שכר</div>
-              <div style={{ fontSize: 13, color: COLORS.textMid }}>בדוק מה מגיע לך</div>
-            </div>
+    </div>
+  );
+
+  const renderOrgEventDetail = () => {
+    const ev=selectedOrgEvent,ts=typeStyle[ev.type]||{color:'#1565A8',bg:'#e3eef8',label:'אירוע',icon:'🎤'};
+    return <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setSelectedOrgEvent(null)}>←</button><span style={{fontSize:15,fontWeight:800,color:'#1a2a3a'}}>פרטי אירוע</span></div>
+      <div className="scr" style={{paddingBottom:30}}>
+        <div style={{height:130,background:`linear-gradient(135deg,${ts.color}33,${ts.bg})`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:60}}>{ts.icon}</div>
+        <div style={{padding:'18px 17px'}}>
+          <h2 style={{fontSize:20,fontWeight:900,color:'#1a2a3a',margin:'0 0 7px'}}>{ev.title}</h2>
+          {[{i:'📅',v:`${ev.date} | 17:00`},{i:'📍',v:ev.place},{i:'👥',v:'פתוח לכלל המורים'}].map((it,i)=><div key={i} style={{display:'flex',gap:9,alignItems:'center',padding:'7px 0',fontSize:13,color:'#4a6b8a'}}><span style={{fontSize:17}}>{it.i}</span><span style={{fontWeight:600}}>{it.v}</span></div>)}
+          <div style={{display:'flex',gap:9,marginTop:14}}>
+            <button className="btn-main" style={{flex:2}} onClick={()=>{setOrgEvents(orgEvents.map(o=>o.id===ev.id?{...o,reg:true}:o));showToast('נרשמת בהצלחה! 🎉');setSelectedOrgEvent(null);}}>הירשם לאירוע</button>
+            <button style={{flex:1,background:'transparent',color:'#1565A8',border:'2px solid #1565A8',borderRadius:12,padding:12,fontSize:13,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>{showToast('האירוע נוסף ליומן');setSelectedOrgEvent(null);}}>+ יומן</button>
           </div>
-          {[
-            { label: 'רפורמה', field: 'reform', opts: ['אופק חדש','עוז לתמורה','ניצן','קדמה'] },
-            { label: 'ותק (שנים)', field: 'seniority', opts: ['5','8','10','12','15','20','25'] },
-            { label: 'היקף משרה', field: 'scope', opts: ['50%','75%','100%'] },
-          ].map(f => (
-            <div key={f.field} className="form-group" style={{ marginBottom: 10 }}>
-              <label className="form-label">{f.label}</label>
-              <select className="select-field" value={salaryForm[f.field]} onChange={e => setSalaryForm(p => ({...p,[f.field]:e.target.value}))}>
-                {f.opts.map(o => <option key={o}>{o}</option>)}
-              </select>
-            </div>
-          ))}
-          <button className="btn-primary" onClick={() => setShowCalcResult(true)}>חשב שכר</button>
         </div>
-        <div className="section-title" style={{ marginBottom: 12 }}>זכויות המורה</div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 16 }}>
-          {[
-            { icon: '💵', label: 'שכר וגמולים', color: COLORS.primary, bg: COLORS.primaryPale },
-            { icon: '🏥', label: 'ימי מחלה', color: COLORS.blue, bg: COLORS.blueLight },
-            { icon: '🌴', label: 'חופשות', color: '#E76F51', bg: '#FDE8E0' },
-            { icon: '⏰', label: 'שעות עבודה', color: COLORS.purple, bg: COLORS.purpleLight },
-            { icon: '📈', label: 'פנסיה', color: '#2D6A4F', bg: '#D8F3DC' },
-            { icon: '🎓', label: 'השתלמויות', color: '#C78B2A', bg: '#FEF9E7' },
-          ].map((cat,i) => (
-            <div key={i} style={{ background: cat.bg, borderRadius: 16, padding: '16px 14px', display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }} onClick={() => showToast(`פותח: ${cat.label}`)}>
-              <span style={{ fontSize: 24 }}>{cat.icon}</span>
-              <span style={{ fontSize: 14, fontWeight: 700, color: cat.color }}>{cat.label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="section-title" style={{ marginBottom: 12 }}>נושאים נפוצים</div>
-        {['זכאות לימי מחלה','חישוב גמול השתלמות','היקף משרה ושכר','תנאי פרישה'].map((t,i) => (
-          <div key={i} style={{ background: 'white', borderRadius: 14, padding: '14px 16px', marginBottom: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }} onClick={() => showToast(`פותח: ${t}`)}>
-            <span style={{ fontSize: 14, fontWeight: 600, color: COLORS.text }}>{t}</span>
-            <span style={{ color: COLORS.textLight }}>›</span>
+      </div>
+    </div>;
+  };
+
+  const renderHolidays = () => {
+    const mn=m=>({'3':'מרץ','4':'אפריל','5':'מאי','6':'יוני','9':'ספטמ׳','10':'אוקטובר'}[m]||'');
+    return <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setShowHolidays(false)}>←</button><span style={{fontSize:15,fontWeight:800,color:'#1a2a3a'}}>לוח חופשות שנתי — תשפ״ו</span></div>
+      <div className="scr" style={{padding:'14px 16px 40px'}}>
+        <div style={{background:'#fef3e2',borderRadius:12,padding:'11px 14px',marginBottom:13,border:'1px solid #f5d99a'}}><div style={{fontSize:11,fontWeight:700,color:'#E8840A'}}>מותאם אישית | מגזר יהודי | תיכון</div></div>
+        {holidays.map((h,i)=><div key={i} className="card" style={{marginBottom:8,display:'flex',alignItems:'center',gap:12}}>
+          <div style={{width:46,height:46,background:'#fef3e2',borderRadius:12,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+            <div style={{fontSize:15,fontWeight:900,color:'#E8840A'}}>{h.start.split('.')[0]}</div>
+            <div style={{fontSize:9,color:'#8aa4be'}}>{mn(h.start.split('.')[1])}</div>
           </div>
-        ))}
+          <div style={{flex:1}}><div style={{fontSize:13,fontWeight:800,color:'#1a2a3a'}}>{h.title}</div><div style={{fontSize:11,color:'#8aa4be'}}>{h.start}{h.end!==h.start?` – ${h.end}`:''}</div></div>
+          <div style={{background:h.days<30?'#fdecea':'#fef3e2',color:h.days<30?'#d93025':'#E8840A',borderRadius:9,padding:'4px 9px',fontSize:11,fontWeight:800}}>עוד {h.days}י׳</div>
+        </div>)}
+      </div>
+    </div>;
+  };
+
+  const renderContacts = () => {
+    const filtered=contactsData.filter(c=>c.cat===contactFilter);
+    return <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setShowContacts(false)}>←</button><span style={{fontSize:15,fontWeight:800,color:'#1a2a3a'}}>אנשי קשר</span></div>
+      <div style={{padding:'10px 15px',background:'white',borderBottom:'1px solid #e0e8f0',display:'flex',gap:8}}>
+        {[{id:'org',label:'הארגון'},{id:'edu',label:'משרד החינוך'}].map(f=><button key={f.id} className={`chip ${contactFilter===f.id?'active':''}`} onClick={()=>setContactFilter(f.id)}>{f.label}</button>)}
+      </div>
+      <div className="scr" style={{padding:'12px 15px 40px',height:'calc(100vh - 120px)'}}>
+        {filtered.map(c=><div key={c.id} className="card" style={{marginBottom:8,display:'flex',alignItems:'center',gap:12}}>
+          <div style={{width:42,height:42,background:c.cat==='org'?'#e3eef8':'#edf6e3',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:15,fontWeight:800,color:c.cat==='org'?'#1565A8':'#5A9E2F',flexShrink:0}}>{c.initial}</div>
+          <div style={{flex:1}}><div style={{fontSize:13,fontWeight:800,color:'#1a2a3a'}}>{c.name}</div><div style={{fontSize:11,color:'#8aa4be'}}>{c.role}</div><div style={{fontSize:11,color:'#1565A8',marginTop:1}}>{c.phone}</div></div>
+          <div style={{display:'flex',gap:6}}>
+            <button style={{background:'#e3eef8',color:'#1565A8',border:'none',borderRadius:9,width:33,height:33,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',fontSize:13}} onClick={()=>showToast(`מחייג ל${c.name}`)}>📞</button>
+            <button style={{background:'#e3f0fd',color:'#1565A8',border:'none',borderRadius:9,width:33,height:33,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',fontSize:13}} onClick={()=>showToast(`שולח מייל ל${c.name}`)}>✉️</button>
+          </div>
+        </div>)}
+      </div>
+    </div>;
+  };
+
+  const renderTrainings = () => (
+    <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setShowTrainings(false)}>←</button><span style={{fontSize:15,fontWeight:800,color:'#1a2a3a'}}>השתלמויות</span></div>
+      <div className="scr" style={{padding:'12px 15px 40px'}}>
+        <div style={{background:'#e3eef8',borderRadius:12,padding:'11px 14px',marginBottom:13,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+          <div><div style={{fontSize:11,fontWeight:700,color:'#1565A8'}}>שעות השתלמות שצברת</div><div style={{fontSize:20,fontWeight:900,color:'#1565A8'}}>24 שעות</div></div>
+          <div style={{fontSize:26}}>🎓</div>
+        </div>
+        {trainings.map(t=><div key={t.id} className="card" style={{marginBottom:10}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:5}}>
+            <div style={{fontSize:14,fontWeight:800,color:'#1a2a3a',flex:1}}>{t.title}</div>
+            {t.registered && <span className="tag" style={{background:'#e3f5e9',color:'#2e7d46',marginRight:8}}>✓ נרשמת</span>}
+          </div>
+          <div style={{fontSize:11,color:'#8aa4be',marginBottom:6}}>{t.org}</div>
+          <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:9}}>
+            <span style={{fontSize:11,color:'#4a6b8a'}}>📅 {t.date}</span>
+            <span style={{fontSize:11,color:'#4a6b8a'}}>⏱ {t.hours} שעות</span>
+            <span style={{fontSize:11,color:'#4a6b8a'}}>📍 {t.place}</span>
+            <span className="tag" style={{background:'#e3eef8',color:'#1565A8',fontSize:10}}>{t.cat}</span>
+          </div>
+          <button style={{background:t.registered?'#f0f4f8':'#1565A8',color:t.registered?'#4a6b8a':'white',border:'none',borderRadius:9,padding:'8px 14px',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>{setTrainings(trainings.map(tr=>tr.id===t.id?{...tr,registered:!tr.registered}:tr));showToast(t.registered?'ביטול הרשמה':'נרשמת להשתלמות! 🎓');}}>{t.registered?'בטל הרשמה':'הירשם להשתלמות'}</button>
+        </div>)}
       </div>
     </div>
   );
 
   const renderMore = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div style={{ background: 'white', padding: '16px 20px', borderBottom: `1px solid ${COLORS.border}` }}>
-        <h2 style={{ fontSize: 20, fontWeight: 900, color: COLORS.text }}>עוד</h2>
-      </div>
-      <div style={{ padding: '16px 20px' }}>
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-header">
-            <span className="section-title">הודעות</span>
-            <span style={{ background: COLORS.danger, color: 'white', borderRadius: '50%', width: 22, height: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800 }}>{messages.filter(m=>!m.read).length}</span>
-          </div>
-          {messages.map(m => (
-            <div key={m.id} style={{ padding: '12px 0', borderBottom: `1px solid ${COLORS.border}`, cursor: 'pointer' }} onClick={() => setMessages(messages.map(msg => msg.id===m.id?{...msg,read:true}:msg))}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  {!m.read && <div style={{ width: 8, height: 8, borderRadius: '50%', background: COLORS.primary, flexShrink: 0 }} />}
-                  <span style={{ fontSize: 14, fontWeight: m.read?600:800, color: COLORS.text }}>{m.title}</span>
-                  {m.urgent && <span className="tag" style={{ background: '#FFE5E7', color: COLORS.danger, fontSize: 11 }}>דחוף</span>}
-                </div>
-                <span style={{ fontSize: 12, color: COLORS.textLight }}>{m.date}</span>
-              </div>
-              <p style={{ fontSize: 13, color: COLORS.textLight, lineHeight: 1.5 }}>{m.body}</p>
+    <div>
+      <div style={{background:'white',padding:'13px 17px 11px',borderBottom:'1px solid #e0e8f0'}}>{nameBar()}</div>
+      <div className="scr" style={{padding:'12px 14px 90px'}}>
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10,marginBottom:14}}>
+          {[{icon:'📅',label:'לוח חופשות שנתי',act:()=>setShowHolidays(true),color:'#E8840A',bg:'#fef3e2'},
+            {icon:'🎓',label:'השתלמויות',act:()=>setShowTrainings(true),color:'#1565A8',bg:'#e3eef8'},
+            {icon:'📞',label:'אנשי קשר',act:()=>setShowContacts(true),color:'#5A9E2F',bg:'#edf6e3'},
+            {icon:'💰',label:'מחשבון שכר',act:()=>setShowCalcResult(true),color:'#6b4fcf',bg:'#eeebfb'}].map((t,i)=>(
+            <div key={i} style={{background:t.bg,borderRadius:14,padding:'16px 13px',display:'flex',alignItems:'center',gap:9,cursor:'pointer'}} onClick={t.act}>
+              <span style={{fontSize:24}}>{t.icon}</span>
+              <span style={{fontSize:13,fontWeight:800,color:t.color}}>{t.label}</span>
             </div>
           ))}
         </div>
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-header">
-            <span className="section-title">רשימות תלמידים</span>
-          </div>
-          {mockData.studentLists.map(l => (
-            <div key={l.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: `1px solid ${COLORS.border}`, cursor: 'pointer' }} onClick={() => setSelectedList(l)}>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.text }}>{l.name}</div>
-                <div style={{ fontSize: 12, color: COLORS.textLight }}>{l.count} תלמידים | {l.subject}</div>
-              </div>
-              <span style={{ fontSize: 13, color: COLORS.primaryLight, fontWeight: 600 }}>צפייה ›</span>
-            </div>
-          ))}
-          <button style={{ background: COLORS.surfaceAlt, border: `1.5px dashed ${COLORS.border}`, borderRadius: 12, padding: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, cursor: 'pointer', fontFamily: "'Heebo', sans-serif", marginTop: 10, width: '100%' }} onClick={() => showToast('יצירת רשימה חדשה')}>
-            <span style={{ fontSize: 18 }}>➕</span>
-            <span style={{ fontSize: 14, fontWeight: 700, color: COLORS.textMid }}>צור רשימה חדשה</span>
-          </button>
-        </div>
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-title" style={{ marginBottom: 14 }}>חופשות קרובות</div>
-          {mockData.holidays.map((h,i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: i<mockData.holidays.length-1?`1px solid ${COLORS.border}`:'none' }}>
-              <div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: COLORS.text }}>{h.title}</div>
-                <div style={{ fontSize: 12, color: COLORS.textLight, marginTop: 2 }}>{h.start}{h.end!==h.start?` – ${h.end}`:''}</div>
-              </div>
-              <div style={{ background: COLORS.accentLight, color: COLORS.accent, borderRadius: 12, padding: '6px 14px', fontSize: 13, fontWeight: 800 }}>עוד {h.daysLeft} ימים</div>
+        <div className="card" style={{marginBottom:12}}>
+          <div style={{fontSize:13,fontWeight:800,color:'#1a2a3a',marginBottom:10}}>רשימות תלמידים</div>
+          {[{name:"י׳2 אנגלית",count:31},{name:"ט׳1 היסטוריה",count:28}].map((l,i)=>(
+            <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'9px 0',borderBottom:'1px solid #e0e8f0',cursor:'pointer'}} onClick={()=>setShowGrades(true)}>
+              <div><div style={{fontSize:13,fontWeight:700,color:'#1a2a3a'}}>{l.name}</div><div style={{fontSize:11,color:'#8aa4be'}}>{l.count} תלמידים</div></div>
+              <span style={{fontSize:12,color:'#1565A8',fontWeight:600}}>צפייה ›</span>
             </div>
           ))}
         </div>
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-title" style={{ marginBottom: 14 }}>אנשי קשר</div>
-          {mockData.contacts.filter(c=>c.cat==='org').map(c => (
-            <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: `1px solid ${COLORS.border}` }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, background: COLORS.primaryPale, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>👤</div>
-                <div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.text }}>{c.name}</div>
-                  <div style={{ fontSize: 12, color: COLORS.textLight }}>{c.role}</div>
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button style={{ background: COLORS.primaryPale, color: COLORS.primary, border: 'none', borderRadius: 10, width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 16 }} onClick={() => showToast(`מחייג ל${c.name}`)}>📞</button>
-                <button style={{ background: COLORS.blueLight, color: COLORS.blue, border: 'none', borderRadius: 10, width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 16 }} onClick={() => showToast(`שולח מייל ל${c.name}`)}>✉️</button>
-              </div>
+        <div className="card" style={{marginBottom:12}}>
+          <div style={{fontSize:13,fontWeight:800,color:'#1a2a3a',marginBottom:10}}>הגדרות</div>
+          {['פרופיל אישי','הגדרות התראות','סנכרון יומן חיצוני','עזרה ותמיכה'].map((s,i)=>(
+            <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'11px 0',borderBottom:i<3?'1px solid #e0e8f0':'none',cursor:'pointer'}}>
+              <span style={{fontSize:13,fontWeight:500,color:'#1a2a3a'}}>{s}</span><span style={{color:'#8aa4be'}}>›</span>
             </div>
           ))}
-        </div>
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-title" style={{ marginBottom: 14 }}>הגדרות</div>
-          {['פרופיל אישי','הגדרות התראות','סנכרון יומן חיצוני','שאלות נפוצות','פנייה לתמיכה'].map((s,i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 0', borderBottom: i<4?`1px solid ${COLORS.border}`:'none', cursor: 'pointer' }} onClick={() => showToast(s)}>
-              <span style={{ fontSize: 15, fontWeight: 600, color: COLORS.text }}>{s}</span>
-              <span style={{ color: COLORS.textLight, fontSize: 18 }}>›</span>
-            </div>
-          ))}
-          <button style={{ background: '#FFE5E7', color: COLORS.danger, border: 'none', borderRadius: 12, padding: 12, fontFamily: "'Heebo', sans-serif", fontWeight: 700, fontSize: 14, cursor: 'pointer', width: '100%', marginTop: 12 }} onClick={() => goTo('login_id')}>יציאה מהמערכת</button>
+          <button style={{background:'#fdecea',color:'#d93025',border:'none',borderRadius:10,padding:11,fontFamily:"'Heebo',sans-serif",fontWeight:700,fontSize:13,cursor:'pointer',width:'100%',marginTop:11}} onClick={()=>goTo('login')}>יציאה מהמערכת</button>
         </div>
       </div>
     </div>
   );
-
-  const renderEventDetail = () => {
-    const ev = selectedEvent;
-    const tc = typeConfig[ev.type]||typeConfig.personal;
-    return (
-      <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-        <div className="page-header">
-          <button className="back-btn" onClick={() => setSelectedEvent(null)}>←</button>
-          <span className="page-title">פרטי אירוע</span>
-        </div>
-        <div style={{ padding: '20px' }}>
-          <div style={{ background: tc.bg, borderRadius: 20, padding: 20, marginBottom: 16, textAlign: 'center' }}>
-            <div style={{ fontSize: 48, marginBottom: 8 }}>{tc.icon}</div>
-            <div style={{ fontSize: 22, fontWeight: 900, color: tc.color }}>{ev.title}</div>
-            <span className="tag" style={{ background: 'white', color: tc.color, marginTop: 8 }}>{tc.label}</span>
-          </div>
-          {[
-            { icon: '📅', label: 'תאריך', val: 'יום ראשון, 8 במרץ 2026' },
-            { icon: '⏰', label: 'שעה', val: `${ev.time}${ev.duration?` – ${ev.duration} דקות`:''}` },
-            ev.place && { icon: '📍', label: 'מקום', val: ev.place },
-          ].filter(Boolean).map((item,i) => (
-            <div key={i} style={{ background: 'white', borderRadius: 14, padding: '14px 16px', marginBottom: 10, display: 'flex', gap: 12, alignItems: 'center', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
-              <span style={{ fontSize: 22 }}>{item.icon}</span>
-              <div>
-                <div style={{ fontSize: 12, color: COLORS.textLight, fontWeight: 600 }}>{item.label}</div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: COLORS.text }}>{item.val}</div>
-              </div>
-            </div>
-          ))}
-          <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-            <button className="btn-primary" style={{ flex: 1 }} onClick={() => { showToast('תזכורת הוגדרה'); setSelectedEvent(null); }}>הוסף תזכורת</button>
-            <button style={{ background: '#FFE5E7', color: COLORS.danger, border: 'none', borderRadius: 14, padding: '14px 20px', fontSize: 15, fontWeight: 700, cursor: 'pointer', fontFamily: "'Heebo', sans-serif" }} onClick={() => { showToast('האירוע נמחק'); setSelectedEvent(null); }}>מחק</button>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  const renderOrgEventDetail = () => {
-    const ev = selectedOrgEvent;
-    const tc = typeConfig[ev.type]||typeConfig.org;
-    return (
-      <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-        <div className="page-header">
-          <button className="back-btn" onClick={() => setSelectedOrgEvent(null)}>←</button>
-          <span className="page-title">פרטי אירוע</span>
-        </div>
-        <div style={{ height: 160, background: `linear-gradient(135deg, ${tc.color}33, ${tc.bg})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 72 }}>{tc.icon}</div>
-        <div style={{ padding: '20px' }}>
-          <h2 style={{ fontSize: 24, fontWeight: 900, color: COLORS.text, marginBottom: 8 }}>{ev.title}</h2>
-          <span className="tag" style={{ background: tc.bg, color: tc.color, marginBottom: 16, display: 'inline-block' }}>{tc.label}</span>
-          {[{ icon:'📅',val:`${ev.date} | 17:00`},{icon:'📍',val:ev.place},{icon:'👥',val:'פתוח לכלל המורים'}].map((item,i) => (
-            <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0', color: COLORS.textMid, fontSize: 14 }}>
-              <span style={{ fontSize: 18 }}>{item.icon}</span>
-              <span style={{ fontWeight: 600 }}>{item.val}</span>
-            </div>
-          ))}
-          <p style={{ fontSize: 14, color: COLORS.textMid, lineHeight: 1.7, margin: '16px 0', background: COLORS.surfaceAlt, borderRadius: 14, padding: 14 }}>אירוע מקצועי ומעשיר בנושא {ev.title} עם מיטב המומחים בתחום.</p>
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button className="btn-primary" style={{ flex: 2 }} onClick={() => { setOrgEvents(orgEvents.map(o => o.id===ev.id?{...o,registered:true}:o)); showToast('נרשמת בהצלחה! 🎉'); setSelectedOrgEvent(null); }}>הירשם לאירוע</button>
-            <button className="btn-secondary" style={{ flex: 1 }} onClick={() => { showToast('האירוע נוסף ליומן'); setSelectedOrgEvent(null); }}>+ יומן</button>
-          </div>
-        </div>
-      </div>
-    );
-  };
 
   const renderAddEvent = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div className="page-header">
-        <button className="back-btn" onClick={() => setShowAddEvent(false)}>←</button>
-        <span className="page-title">הוסף אירוע</span>
-      </div>
-      <div style={{ padding: '20px' }}>
-        {[
-          { label: 'כותרת', placeholder: 'שם האירוע', type: 'text' },
-          { label: 'סוג', type: 'select', opts: ['אישי','שיעור','מבחן','פגישה','תזכורת'] },
-          { label: 'תאריך', type: 'date' },
-          { label: 'שעת התחלה', type: 'time' },
-          { label: 'שעת סיום', type: 'time' },
-          { label: 'מקום', placeholder: 'כיתה / חדר', type: 'text' },
-        ].map((f,i) => (
-          <div key={i} className="form-group">
-            <label className="form-label">{f.label}</label>
-            {f.type==='select'
-              ? <select className="select-field"><option>בחר...</option>{f.opts?.map(o=><option key={o}>{o}</option>)}</select>
-              : <input className="input-field" type={f.type} placeholder={f.placeholder||''} defaultValue={f.type==='date'?'2026-03-08':f.type==='time'?'10:00':''} />}
+    <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setShowAddEvent(false)}>←</button><span style={{fontSize:15,fontWeight:800,color:'#1a2a3a'}}>הוסף אירוע</span></div>
+      <div className="scr" style={{padding:'16px 17px 40px'}}>
+        {[{l:'כותרת',ph:'שם האירוע',t:'text'},{l:'סוג',t:'sel',opts:['שיעור','פגישה','מבחן','תזכורת','אישי']},{l:'תאריך',t:'date'},{l:'שעת התחלה',t:'time'},{l:'שעת סיום',t:'time'},{l:'מקום',ph:'כיתה / חדר',t:'text'},{l:'תזכורת',t:'sel',opts:['חצי שעה לפני','שעה לפני','יום לפני']}].map((f,i)=>(
+          <div key={i} style={{marginBottom:14}}>
+            <label className="form-lbl">{f.l}</label>
+            {f.t==='sel'?<select className="sel"><option>בחר...</option>{f.opts?.map(o=><option key={o}>{o}</option>)}</select>
+            :<input className="inp" type={f.t} placeholder={f.ph||''} defaultValue={f.t==='date'?'2026-03-17':f.t==='time'?'10:00':''}/>}
           </div>
         ))}
-        <div className="form-group">
-          <label className="form-label">תזכורת</label>
-          <select className="select-field"><option>חצי שעה לפני</option><option>שעה לפני</option><option>יום לפני</option></select>
-        </div>
-        <button className="btn-primary" onClick={() => { setShowAddEvent(false); showToast('האירוע נשמר! 🎉'); }}>שמור אירוע</button>
+        <button className="btn-main" onClick={()=>{setShowAddEvent(false);showToast('האירוע נשמר! 🎉');}}>שמור אירוע</button>
       </div>
     </div>
   );
-
-  const renderAddTest = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div className="page-header">
-        <button className="back-btn" onClick={() => setShowAddTest(false)}>←</button>
-        <span className="page-title">יצירת מבחן</span>
-      </div>
-      <div style={{ padding: '20px' }}>
-        {[
-          { label: 'שם המבחן', placeholder: 'מבחן מחצית א...', type: 'text' },
-          { label: 'מקצוע', type: 'select', opts: ['אנגלית','היסטוריה','מתמטיקה','ספרות'] },
-          { label: 'תאריך', type: 'date' },
-          { label: 'שעה', type: 'time' },
-          { label: 'רשימת תלמידים', type: 'select', opts: mockData.studentLists.map(l=>l.name) },
-          { label: 'נושא', placeholder: 'נושא המבחן...', type: 'text' },
-        ].map((f,i) => (
-          <div key={i} className="form-group">
-            <label className="form-label">{f.label}</label>
-            {f.type==='select'
-              ? <select className="select-field"><option>בחר...</option>{f.opts?.map(o=><option key={o}>{o}</option>)}</select>
-              : <input className="input-field" type={f.type} placeholder={f.placeholder||''} defaultValue={f.type==='date'?'2026-03-12':f.type==='time'?'13:30':''} />}
-          </div>
-        ))}
-        <button className="btn-primary" onClick={() => { setShowAddTest(false); showToast('המבחן נשמר! ✏️'); }}>שמור מבחן</button>
-      </div>
-    </div>
-  );
-
-  const renderListDetail = () => {
-    const list = selectedList;
-    return (
-      <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-        <div className="page-header">
-          <button className="back-btn" onClick={() => setSelectedList(null)}>←</button>
-          <span className="page-title">{list.name}</span>
-          <button style={{ background: COLORS.primaryPale, color: COLORS.primary, border: 'none', borderRadius: 10, padding: '8px 14px', fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'Heebo', sans-serif", marginRight: 'auto' }} onClick={() => setShowGrades(true)}>ציונים</button>
-        </div>
-        <div style={{ padding: '16px 20px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10, marginBottom: 14 }}>
-            {[{label:'תלמידים',val:list.count,icon:'👥'},{label:'מקצוע',val:list.subject,icon:'📚'},{label:'שכבה',val:list.grade,icon:'🏫'}].map((s,i) => (
-              <div key={i} style={{ background: 'white', borderRadius: 14, padding: '12px 8px', textAlign: 'center', boxShadow: '0 1px 6px rgba(0,0,0,0.05)' }}>
-                <div style={{ fontSize: 22, marginBottom: 4 }}>{s.icon}</div>
-                <div style={{ fontSize: 16, fontWeight: 800, color: COLORS.text }}>{s.val}</div>
-                <div style={{ fontSize: 11, color: COLORS.textLight }}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-          <div className="card" style={{ marginBottom: 14 }}>
-            {mockData.students.map((s,i) => (
-              <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: i<mockData.students.length-1?`1px solid ${COLORS.border}`:'none' }}>
-                <div style={{ width: 36, height: 36, background: COLORS.primaryPale, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 800, color: COLORS.primary }}>{s.name[0]}</div>
-                <div style={{ flex: 1, fontSize: 14, fontWeight: 700, color: COLORS.text }}>{s.name}</div>
-              </div>
-            ))}
-          </div>
-          <div style={{ display: 'flex', gap: 10 }}>
-            <button className="btn-primary" style={{ flex: 1 }} onClick={() => showToast('תלמיד נוסף!')}>+ הוסף תלמיד</button>
-            <button className="btn-secondary" style={{ flex: 1 }} onClick={() => setShowAddTest(true)}>צור מבחן</button>
-          </div>
-        </div>
-      </div>
-    );
-  };
 
   const renderGrades = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div className="page-header">
-        <button className="back-btn" onClick={() => setShowGrades(false)}>←</button>
-        <span className="page-title">הזנת ציונים</span>
-      </div>
-      <div style={{ padding: '16px 20px' }}>
-        <div style={{ background: COLORS.primaryPale, borderRadius: 16, padding: '12px 16px', marginBottom: 16, display: 'flex', justifyContent: 'space-between' }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.primary }}>מבחן מחצית | {selectedList?.name}</div>
-          <div style={{ fontSize: 14, color: COLORS.textMid }}>12.3.2026</div>
+    <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setShowGrades(false)}>←</button><span style={{fontSize:15,fontWeight:800,color:'#1a2a3a'}}>הזנת ציונים</span></div>
+      <div className="scr" style={{padding:'14px 16px 40px'}}>
+        <div style={{background:'#e3eef8',borderRadius:12,padding:'10px 13px',marginBottom:13,display:'flex',justifyContent:'space-between'}}>
+          <span style={{fontSize:13,fontWeight:700,color:'#1565A8'}}>מבחן מחצית | י׳2 אנגלית</span>
+          <span style={{fontSize:11,color:'#4a6b8a'}}>17.3.2026</span>
         </div>
-        <div style={{ background: 'white', borderRadius: 20, padding: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.06)' }}>
-          {grades.map((s,i) => (
-            <div key={s.id} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'center', padding: '8px 0', borderBottom: `1px solid ${COLORS.border}` }}>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: COLORS.text }}>{s.name}</div>
-                {s.note && <div style={{ fontSize: 11, color: COLORS.textLight }}>{s.note}</div>}
-              </div>
+        <div style={{background:'white',borderRadius:16,padding:12,border:'1px solid #e0e8f0'}}>
+          {grades.map((s,i)=>(
+            <div key={s.id} style={{display:'grid',gridTemplateColumns:'1fr auto',gap:8,alignItems:'center',padding:'8px 0',borderBottom:i<grades.length-1?'1px solid #e0e8f0':'none'}}>
+              <div><div style={{fontSize:13,fontWeight:700,color:'#1a2a3a'}}>{s.name}</div>{s.note&&<div style={{fontSize:10,color:'#8aa4be'}}>{s.note}</div>}</div>
               <input type="number" min="0" max="100" value={s.score}
-                onChange={e => setGrades(grades.map((g,gi) => gi===i?{...g,score:e.target.value}:g))}
-                style={{ width: 64, textAlign: 'center', padding: '8px', border: `2px solid ${s.score>=90?COLORS.primaryLight:s.score>=70?COLORS.border:COLORS.danger}`, borderRadius: 10, fontFamily: "'Heebo',sans-serif", fontWeight: 800, fontSize: 16, color: COLORS.text, outline: 'none', background: s.score>=90?COLORS.primaryPale:s.score>=70?'white':'#FFE5E7' }} />
+                onChange={e=>setGrades(grades.map((g,gi)=>gi===i?{...g,score:e.target.value}:g))}
+                style={{width:54,textAlign:'center',padding:7,border:`2px solid ${s.score>=90?'#1565A8':s.score>=70?'#e0e8f0':'#d93025'}`,borderRadius:9,fontFamily:"'Heebo',sans-serif",fontWeight:800,fontSize:14,color:'#1a2a3a',outline:'none',background:s.score>=90?'#e3eef8':s.score>=70?'white':'#fdecea'}}/>
             </div>
           ))}
         </div>
-        <div style={{ marginTop: 16, background: 'white', borderRadius: 16, padding: '14px 16px', boxShadow: '0 1px 6px rgba(0,0,0,0.05)', display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: 14, color: COLORS.textMid }}>ממוצע כיתה</span>
-          <span style={{ fontSize: 18, fontWeight: 900, color: COLORS.primary }}>{Math.round(grades.reduce((a,s)=>a+Number(s.score),0)/grades.length)}</span>
+        <div style={{marginTop:12,background:'white',borderRadius:12,padding:'11px 13px',border:'1px solid #e0e8f0',display:'flex',justifyContent:'space-between'}}>
+          <span style={{fontSize:13,color:'#4a6b8a'}}>ממוצע כיתה</span>
+          <span style={{fontSize:16,fontWeight:900,color:'#1565A8'}}>{Math.round(grades.reduce((a,s)=>a+Number(s.score),0)/grades.length)}</span>
         </div>
-        <button className="btn-primary" style={{ marginTop: 16 }} onClick={() => { setShowGrades(false); showToast('הציונים נשמרו בהצלחה ✅'); }}>שמור ציונים</button>
+        <button className="btn-main" style={{marginTop:14}} onClick={()=>{setShowGrades(false);showToast('הציונים נשמרו ✅');}}>שמור ציונים</button>
       </div>
     </div>
   );
 
   const renderCalcResult = () => (
-    <div className="fade-in" style={{ overflowY: 'auto', height: 'calc(100% - 68px)', paddingBottom: 20 }}>
-      <div className="page-header">
-        <button className="back-btn" onClick={() => setShowCalcResult(false)}>←</button>
-        <span className="page-title">תוצאת חישוב שכר</span>
-      </div>
-      <div style={{ padding: '20px' }}>
-        <div style={{ background: 'linear-gradient(135deg, #2D6A4F, #52B788)', borderRadius: 24, padding: 28, textAlign: 'center', marginBottom: 20, color: 'white' }}>
-          <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 8, opacity: 0.85 }}>שכר משוער לחודש</div>
-          <div style={{ fontSize: 52, fontWeight: 900, marginBottom: 4 }}>₪14,850</div>
-          <div style={{ fontSize: 13, opacity: 0.75 }}>{salaryForm.reform} | ותק {salaryForm.seniority} שנים | {salaryForm.scope}</div>
+    <div>
+      <div className="page-hdr"><button className="back-btn" onClick={()=>setShowCalcResult(false)}>←</button><span style={{fontSize:15,fontWeight:800,color:'#1a2a3a'}}>תוצאת חישוב שכר</span></div>
+      <div className="scr" style={{padding:'18px 17px 40px'}}>
+        <div style={{background:'linear-gradient(135deg,#1565A8,#1e7fd4)',borderRadius:20,padding:24,textAlign:'center',marginBottom:16,color:'white'}}>
+          <div style={{fontSize:13,fontWeight:600,marginBottom:5,opacity:0.85}}>שכר משוער לחודש</div>
+          <div style={{fontSize:44,fontWeight:900,marginBottom:3}}>₪14,850</div>
+          <div style={{fontSize:11,opacity:0.75}}>{salaryForm.reform} | ותק {salaryForm.seniority} שנים | {salaryForm.scope}</div>
         </div>
-        <div className="card" style={{ marginBottom: 14 }}>
-          <div className="section-title" style={{ marginBottom: 14 }}>פירוט</div>
-          {[{label:'שכר בסיס',val:'₪12,900'},{label:'תוספת ותק',val:'₪1,200'},{label:'תוספות נוספות',val:'₪750'}].map((item,i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: i<2?`1px solid ${COLORS.border}`:'none' }}>
-              <span style={{ fontSize: 14, color: COLORS.textMid }}>{item.label}</span>
-              <span style={{ fontSize: 14, fontWeight: 800, color: COLORS.text }}>{item.val}</span>
+        <div className="card" style={{marginBottom:11}}>
+          {[{l:'שכר בסיס',v:'₪12,900'},{l:'תוספת ותק',v:'₪1,200'},{l:'תוספות נוספות',v:'₪750'}].map((it,i)=>(
+            <div key={i} style={{display:'flex',justifyContent:'space-between',padding:'10px 0',borderBottom:i<2?'1px solid #e0e8f0':'none'}}>
+              <span style={{fontSize:13,color:'#4a6b8a'}}>{it.l}</span>
+              <span style={{fontSize:13,fontWeight:800,color:'#1a2a3a'}}>{it.v}</span>
             </div>
           ))}
         </div>
-        <div className="card" style={{ marginBottom: 14, background: COLORS.accentLight }}>
-          <div style={{ fontSize: 15, fontWeight: 800, color: COLORS.accent, marginBottom: 10 }}>💡 מה כדאי לבדוק?</div>
-          {['גמולי השתלמות שלא נרשמו','תפקיד נוסף שמגיע לך','הסכמי שכר מיוחדים לסניף'].map((t,i) => (
-            <div key={i} style={{ fontSize: 13, color: COLORS.text, padding: '4px 0' }}>• {t}</div>
+        <div className="card" style={{background:'#fef3e2',borderColor:'#f5d99a',marginBottom:11}}>
+          <div style={{fontSize:13,fontWeight:800,color:'#E8840A',marginBottom:7}}>💡 מה כדאי לבדוק?</div>
+          {['גמולי השתלמות שלא נרשמו','תפקיד נוסף שמגיע לך','הסכמי שכר מיוחדים'].map((t,i)=>(
+            <div key={i} style={{fontSize:12,color:'#1a2a3a',padding:'3px 0'}}>• {t}</div>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
-          <button className="btn-primary" style={{ flex: 1 }} onClick={() => showToast('התוצאה נשמרה')}>שמור</button>
-          <button className="btn-secondary" style={{ flex: 1 }} onClick={() => setShowCalcResult(false)}>חשב שוב</button>
+        <div style={{display:'flex',gap:9}}>
+          <button className="btn-main" style={{flex:1}} onClick={()=>showToast('התוצאה נשמרה')}>שמור</button>
+          <button style={{flex:1,background:'transparent',color:'#1565A8',border:'2px solid #1565A8',borderRadius:12,padding:12,fontSize:13,fontWeight:700,cursor:'pointer',fontFamily:"'Heebo',sans-serif"}} onClick={()=>setShowCalcResult(false)}>חשב שוב</button>
         </div>
       </div>
     </div>
   );
 
-  const navItems = [
-    { id: 'home', icon: '🏠', label: 'בית' },
-    { id: 'calendar', icon: '📅', label: 'יומן' },
-    { id: 'events', icon: '🎤', label: 'אירועים', badge: orgEvents.filter(e=>!e.registered).length },
-    { id: 'info', icon: '📖', label: 'מידע' },
-    { id: 'more', icon: '☰', label: 'עוד', badge: messages.filter(m=>!m.read).length },
-  ];
-
   return (
-    <div style={{ maxWidth: 390, margin: '0 auto', height: '100vh', background: COLORS.bg, position: 'relative', fontFamily: "'Heebo', sans-serif", direction: 'rtl', boxShadow: '0 0 60px rgba(0,0,0,0.12)', overflow: 'hidden' }}>
+    <div style={{maxWidth:420,margin:'0 auto',minHeight:'100vh',background:'#f5f7fa',position:'relative',fontFamily:"'Heebo',sans-serif",direction:'rtl',boxShadow:'0 0 60px rgba(0,0,0,0.12)',overflow:'hidden'}}>
       <style>{css}</style>
       {renderContent()}
-      {!selectedEvent && !selectedList && !showAddEvent && !showAddTest && !selectedOrgEvent && !showCalcResult && (
+      {showNav && (
         <div className="bottom-nav">
-          {navItems.map(item => (
-            <div key={item.id} className={`nav-item ${activeTab===item.id?'active':''}`} onClick={() => setActiveTab(item.id)}>
-              <div style={{ position: 'relative' }}>
-                <span className="nav-icon">{item.icon}</span>
-                {item.badge > 0 && <span style={{ position: 'absolute', top: -4, right: -6, background: COLORS.danger, color: 'white', borderRadius: '50%', width: 14, height: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 800 }}>{item.badge}</span>}
+          {navItems.map(item=>(
+            <div key={item.id} className="nav-it" onClick={()=>switchTab(item.id)}>
+              <div style={{position:'relative'}}>
+                <span className="nav-ico">{item.icon}</span>
+                {item.badge>0 && <span style={{position:'absolute',top:-3,right:-5,background:'#d93025',color:'white',borderRadius:'50%',width:13,height:13,display:'flex',alignItems:'center',justifyContent:'center',fontSize:8,fontWeight:800}}>{item.badge}</span>}
               </div>
-              <span className="nav-label" style={{ color: activeTab===item.id?COLORS.primary:COLORS.textLight }}>{item.label}</span>
-              {activeTab===item.id && <div style={{ width: 4, height: 4, borderRadius: '50%', background: COLORS.primary, marginTop: 2 }} />}
+              <span className="nav-lbl" style={{color:tab===item.id?'#1565A8':'#8aa4be'}}>{item.label}</span>
+              {tab===item.id && <div style={{width:4,height:4,borderRadius:'50%',background:'#1565A8',marginTop:1}}/>}
             </div>
           ))}
         </div>
       )}
-      {toast && <div className="toast">{toast}</div>}
+      {toastMsg && <div className="toast">{toastMsg}</div>}
     </div>
   );
 }
