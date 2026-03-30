@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { BookOpen, Users, Bell, PenLine, Wrench, Umbrella, CalendarDays, Calendar, Megaphone, Menu, Scale, Calculator, GraduationCap, Phone, Clock, MapPin, Star, MessageCircle, ThumbsUp, AlertCircle, Lightbulb, Building2, Mail, Check, Flag } from "lucide-react";
+import { BookOpen, Users, Bell, PenLine, Wrench, Drama, CalendarDays, Calendar, Megaphone, Menu, Scale, Calculator, GraduationCap, Phone, Clock, MapPin, Star, MessageCircle, ThumbsUp, AlertCircle, Lightbulb, Building2, Mail, Check, Flag } from "lucide-react";
 
 const C = {
   blue:'#1565A8',blueDark:'#0d4f8a',blueLight:'#e3eef8',
@@ -36,8 +36,10 @@ const logoSVG = `<svg width="32" height="28" viewBox="0 0 100 80" xmlns="http://
 const messagesData = [
   { id:1, source:'org', title:'פתיחת הרשמה — יום עיון ארצי', body:'ההרשמה ליום העיון הארצי נפתחת ב-15.3. מוגבל ל-200 משתתפים!', date:'08.03', time:'09:15', read:false, urgent:true },
   { id:2, source:'org', title:'שינוי מיקום — סדנת הערכה', body:'מיקום הסדנה השתנה לאוניברסיטת ת״א, בניין גילמן.', date:'07.03', time:'14:30', read:false, urgent:true },
-  { id:3, source:'facebook', title:'ארגון המורים הלאומי', body:'חברים יקרים, אנו שמחים להודיע על פתיחת שנת הלימודים החדשה! 🎒✨', date:'08.03', time:'10:00', read:false, likes:234, comments:45, img:true },
-  { id:4, source:'instagram', title:'irgun_hamorim@', body:'יום עיון מרתק בנושא הוראה דיגיטלית 📱 #מורים #חינוך', date:'07.03', time:'18:00', read:true, likes:512, comments:38, img:true },
+  { id:3, source:'facebook', title:'ארגון המורים הלאומי', body:'📢 חברות וחברים יקרים,\nארגון המורים זכה בעתירה לבג״ץ: עתירת האוצר לבג״ץ בדרישה לאפשר לו לנכות שכר של מורי התיכונים, שנקטו בעיצומים בשנת 2024 – נדחתה והמדינה לא תוכל לנכות משכר המורים בגין העיצומים שנקטו.\n\n⚖️ שופטי בית המשפט העליון, הנשיא יצחק עמית והשופטים יחיאל כשר ורות רונן, דחו על הסף את ערעור המדינה.\n\n📝 ארגון המורים פנה לבית הדין הארצי לעבודה, אשר קיבל את מלוא טענותיו וביטל את ההוראה לנכות משכר המורים. אתמול דחה בג״ץ את העתירה על הסף והטיל על המדינה לשלם 10,000 ש״ח כהוצאות משפט.\n\n🤝 תודה לעורכי הדין: סיגל פעיל, זוהר גיפס וטל איסק.\n\nהאמת יצאה לאור. העיצומים שלנו היו צודקים.\nנמשיך להיאבק למען זכויות המורים ותנאי שכרם.\n\nשלכם,\nיו״ר ארגון המורים רן ארז', date:'10.02', time:'12:00', read:false, likes:1240, comments:187, imgSrc:'/posts/fb1.jpg' },
+  { id:7, source:'facebook', title:'ארגון המורים הלאומי', body:'🎙️ יו״ר ארגון המורים, רן ארז, התראיין לתוכנית "בחצי היום" ברשת ב׳, והתייחס לכוונת שרי האוצר והחינוך לפגוע בחופשת הקיץ של המורים.\n\nכותרות הדברים:\n✱ משרד האוצר מנהל את משרד החינוך\n✱ יחידת העבודה של המורים היא שנת לימודים — שכר שנתי המחולק ל-12 חודשים\n✱ סמוטריץ׳ רוצה להכניס יד לכיס המורים ולגזול את שכרם\n✱ עבדנו באינטנסיביות להכין תלמידים לבגרויות — העבודה נמדדת בבחינות\n✱ באמצעות הלמידה המקוונת יצרנו מסגרת חינוכית, לא שלחנו תלמידים לרחובות\n✱ חברי הכנסת בפגרה לא מנוכה להם שכר — למה מנכים למורים?\n✱ תרמנו את חלקנו במלחמה. מאף סקטור אחר לא דורשים לעבוד בחופשות\n\n▶️ האזינו לראיון המלא', date:'25.03', time:'14:00', read:true, likes:874, comments:213, imgSrc:'/posts/fb2.png' },
+  { id:4, source:'instagram', title:'irgun_hamorim@', body:'חברות וחברים יקרים,\nבשל המצב הבטחוני, מבוטלים כל הנופשונים, האירועים והמופעים שהוזמנו באמצעות ארגון המורים עד ליום שבת 28.3.26.\nיום המשפחה בסופרלנד לא יתקיים.\n\n📌 הכספים יוחזרו למזמינים בהקדם.', date:'24.03', time:'11:00', read:false, likes:183, comments:42, imgSrc:'/posts/ig1.png' },
+  { id:6, source:'instagram', title:'irgun_hamorim@', body:'חברות וחברים יקרים,\nאנחנו עוברים ימים קשים מאוד כמו כל עם ישראל.\nמתח המלחמה, האזעקות, השינה הטרופה ובנוסף עבודה מתמשכת יום יום, עם תלמידינו בלימוד מרחוק.\n\n📄 הציבור הרחב, פוליטיקאים ואנשי תקשורת לא מודעים לעבודה הקשה או שמתעלמים ממנה במכוון.\nכל שקל שאנו מקבלים כמשכורת, הנו פחות בהרבה מערך העבודה הנוספת החשובה שנעשית על ידינו באמצעים הדיגיטליים בחינוך העל יסודי.\n\n📌 לא ניתן יד לפגיעה בתנאי העבודה של המורים והמורות.\n\nבברכת ימים שקטים ובשורות טובות,\nיו״ר ארגון המורים רן ארז', date:'23.03', time:'09:30', read:true, likes:856, comments:123, imgSrc:'/posts/ig2.png' },
   { id:5, source:'org', title:'לוח חופשות תשפ״ו — עדכון', body:'פורסם לוח החופשות המעודכן לשנת הלימודים תשפ״ו.', date:'01.03', time:'11:00', read:true, urgent:false },
 ];
 
@@ -52,7 +54,7 @@ const todayItems = [
 const orgEventsData = [
   { id:1, title:'יום עיון ארצי', date:'18.3', place:'תל אביב', type:'conference', reg:false },
   { id:2, title:'סדנת הערכה חלופית', date:'22.3', place:'ירושלים', type:'workshop', reg:true },
-  { id:3, title:'נופש חנוכה', date:'24.12', place:'ים המלח', type:'vacation', reg:false },
+  { id:3, title:'נשף חנוכה', date:'24.12', place:'אולם אווניו, קריית שדה התעופה', type:'vacation', reg:false },
 ];
 
 const holidays = [
@@ -70,6 +72,8 @@ const trainingsData = [
   { id:1, title:'הוראה בעידן הבינה המלאכותית', org:'מכון מופ״ת', date:'25.3', hours:8, place:'אונ׳ תל אביב', registered:false, cat:'טכנולוגיה' },
   { id:2, title:'הערכה חלופית בכיתה', org:'ארגון המורים', date:'5.4', hours:6, place:'מרכז פדגוגי ירושלים', registered:true, cat:'פדגוגיה' },
   { id:3, title:'ניהול כיתה מאתגרת', org:'האוניברסיטה העברית', date:'28.4', hours:12, place:'הר הצופים', registered:false, cat:'ניהול כיתה' },
+  { id:4, title:'פגישה עם מזכיר הסניף', org:'ארגון המורים — סניף ירושלים', date:'10.4', hours:2, place:'ירושלים', registered:false, cat:'ארגוני' },
+  { id:5, title:'כינוס ועדים', org:'ארגון המורים הלאומי', date:'15.5', hours:4, place:'אולם אווניו, קריית שדה התעופה', registered:false, cat:'ארגוני' },
 ];
 
 const contactsData = [
@@ -80,6 +84,33 @@ const contactsData = [
   { id:5, name:'משה ישראלי', role:'פקיד שכר', phone:'02-3456789', cat:'edu', initial:'מ' },
 ];
 
+const weekItems = [
+  { day:'ראשון', date:'17.3', today:true, items:[
+    { id:1, time:'08:00', end:'08:45', title:'היסטוריה — י״א5', place:'כיתה 208', type:'lesson' },
+    { id:2, time:'09:00', end:'09:45', title:'היסטוריה — י״ב3', place:'כיתה 115', type:'lesson' },
+    { id:3, time:'10:00', end:'11:00', title:'ישיבת רכזים', place:'חדר המורים', type:'meeting' },
+    { id:4, time:'12:00', end:'12:00', title:'תזכורת: להגיש ציונים', place:'', type:'reminder' },
+    { id:5, time:'13:00', end:'14:30', title:'מבחן — ט״ז1', place:'כיתה 302', type:'test' },
+  ]},
+  { day:'שני', date:'18.3', today:false, items:[
+    { id:6, time:'08:00', end:'08:45', title:'היסטוריה — י׳2', place:'כיתה 105', type:'lesson' },
+    { id:7, time:'10:00', end:'11:00', title:'יום עיון ארצי', place:'תל אביב', type:'conference' },
+  ]},
+  { day:'שלישי', date:'19.3', today:false, items:[
+    { id:8, time:'08:00', end:'08:45', title:'היסטוריה — י״ב1', place:'כיתה 210', type:'lesson' },
+    { id:9, time:'09:00', end:'09:45', title:'היסטוריה — י״א3', place:'כיתה 115', type:'lesson' },
+  ]},
+  { day:'רביעי', date:'20.3', today:false, items:[
+    { id:10, time:'09:00', end:'10:30', title:'ישיבת מורים', place:'אולם ישיבות', type:'meeting' },
+    { id:11, time:'12:00', end:'12:00', title:'תזכורת: בדיקת מחברות', place:'', type:'reminder' },
+  ]},
+  { day:'חמישי', date:'21.3', today:false, items:[
+    { id:12, time:'08:00', end:'08:45', title:'היסטוריה — י׳4', place:'כיתה 108', type:'lesson' },
+    { id:13, time:'11:00', end:'12:30', title:'מבחן — י״א5', place:'כיתה 208', type:'test' },
+  ]},
+  { day:'שישי', date:'22.3', today:false, items:[] },
+];
+
 const typeStyle = {
   lesson:    {color:C.blue,   bg:C.blueLight,   label:'שיעור',   Icon:BookOpen},
   meeting:   {color:C.purple, bg:C.purpleLight,  label:'פגישה',   Icon:Users},
@@ -87,7 +118,7 @@ const typeStyle = {
   test:      {color:C.red,    bg:C.redLight,     label:'מבחן',    Icon:PenLine},
   conference:{color:C.blue,   bg:C.blueLight,    label:'כנס',     Icon:Flag},
   workshop:  {color:C.blue,   bg:C.blueLight,    label:'סדנה',    Icon:Wrench},
-  vacation:  {color:C.orange, bg:C.orangeLight,  label:'נופש',    Icon:Umbrella},
+  vacation:  {color:C.orange, bg:C.orangeLight,  label:'נשף',     Icon:Drama},
 };
 
 const css = `
@@ -169,6 +200,9 @@ const [selectedDay] = useState('א׳');
   // eslint-disable-next-line no-unused-vars
   const [salaryForm] = useState({reform:'אופק חדש',seniority:'12',scope:'100%'});
   const [contactFilter, setContactFilter] = useState('org');
+  const [showRights, setShowRights] = useState(false);
+  const [showChairNotif, setShowChairNotif] = useState(true);
+  const [rightsSearch, setRightsSearch] = useState('');
   const smsRefs = [useRef(null), useRef(null), useRef(null), useRef(null)];
 
   const showToast = (msg) => { setToastMsg(msg); setTimeout(() => setToastMsg(''), 2500); };
@@ -236,7 +270,7 @@ const [selectedDay] = useState('א׳');
     </div>
   );
 
-  const showNav = !showAddEvent && !showGrades && !showCalcResult && !showHolidays && !showContacts && !showTrainings && !selectedOrgEvent && !selectedMsg;
+  const showNav = !showAddEvent && !showGrades && !showCalcResult && !showHolidays && !showContacts && !showTrainings && !selectedOrgEvent && !selectedMsg && !showRights;
   const unread = messages.filter(m=>!m.read).length;
   const navItems = [
     {id:'day',      Icon:CalendarDays, label:'היום'},
@@ -247,6 +281,7 @@ const [selectedDay] = useState('א׳');
   ];
 
   const renderContent = () => {
+    if (showRights) return renderRights();
     if (showAddEvent) return renderAddEvent();
     if (showGrades) return renderGrades();
     if (showCalcResult) return renderCalcResult();
@@ -274,10 +309,13 @@ const [selectedDay] = useState('א׳');
               <div style={{fontSize:10,color:'rgba(255,255,255,0.7)'}}>{APP_TAGLINE}</div>
             </div>
           </div>
-          <div style={{textAlign:'left'}}>
-            <div style={{fontSize:12,color:'rgba(255,255,255,0.9)',fontWeight:700}}>יום ראשון</div>
-            <div style={{fontSize:11,color:'rgba(255,255,255,0.8)'}}>ד׳ באדר תשפ״ו</div>
-            <div style={{fontSize:10,color:'rgba(255,255,255,0.65)'}}>17.3.2026</div>
+          <div style={{display:'flex',alignItems:'center',gap:8}}>
+            <div style={{textAlign:'left'}}>
+              <div style={{fontSize:12,color:'rgba(255,255,255,0.9)',fontWeight:700}}>יום ראשון</div>
+              <div style={{fontSize:11,color:'rgba(255,255,255,0.8)'}}>ד׳ באדר תשפ״ו</div>
+              <div style={{fontSize:10,color:'rgba(255,255,255,0.65)'}}>17.3.2026</div>
+            </div>
+            <a href="https://www.igm.org.il/" target="_blank" rel="noreferrer"><img src="/irgun.png" alt="ארגון המורים" style={{height:26,display:'block'}}/></a>
           </div>
         </div>
         <div style={{marginTop:10,background:'rgba(255,255,255,0.14)',borderRadius:9,padding:'7px 12px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
@@ -285,6 +323,20 @@ const [selectedDay] = useState('א׳');
           <span style={{color:'rgba(255,255,255,0.8)',fontSize:11}}>תיכון אמי | ת״א</span>
         </div>
       </div>
+      <div style={{background:'white',borderBottom:`1px solid ${C.border}`,display:'flex'}}>
+        {[{Icon:Scale,label:'זכויות המורה',act:()=>setShowRights(true)},{Icon:Calculator,label:'מחשבון שכר',act:()=>setShowCalcResult(true)},{Icon:GraduationCap,label:'ההשתלמויות שלי',act:()=>setShowTrainings(true)}].map((t,i)=>(
+          <div key={i} onClick={t.act} style={{flex:1,display:'flex',alignItems:'center',justifyContent:'center',gap:5,cursor:'pointer',padding:'11px 4px',borderRight:i<2?`1px solid ${C.border}`:'none'}}>
+            <t.Icon size={14} color={C.blue}/>
+            <span style={{fontSize:11,fontWeight:700,color:C.blue,whiteSpace:'nowrap'}}>{t.label}</span>
+          </div>
+        ))}
+      </div>
+      {showChairNotif && <div style={{background:'#fffbea',borderBottom:`1px solid #f5d99a`,padding:'9px 13px',display:'flex',alignItems:'center',gap:9}}>
+        <Bell size={15} color={C.orange} style={{flexShrink:0}}/>
+        <span style={{flex:1,fontSize:12,fontWeight:600,color:C.text}}>הודעה חדשה מיו״ר ארגון המורים רן ארז</span>
+        <a href="https://www.igm.org.il/site/pg/igm_news,452842&p1=12400" target="_blank" rel="noreferrer" style={{background:C.orange,color:'white',border:'none',borderRadius:7,padding:'4px 10px',fontSize:11,fontWeight:700,cursor:'pointer',textDecoration:'none',whiteSpace:'nowrap'}}>לצפייה</a>
+        <button onClick={()=>setShowChairNotif(false)} style={{background:'none',border:'none',cursor:'pointer',color:C.textLight,padding:'2px',display:'flex',alignItems:'center',flexShrink:0}}>✕</button>
+      </div>}
       <div className="scr" style={{padding:'13px 15px 90px'}}>
         <div className="card" style={{borderRight:`4px solid ${C.orange}`,marginBottom:12}}>
           <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
@@ -322,17 +374,6 @@ const [selectedDay] = useState('א׳');
               <div style={{background:C.orange,color:'white',borderRadius:9,padding:'3px 9px',fontSize:11,fontWeight:800}}>עוד {h.days} ימים</div>
             </div>
           ))}
-        </div>
-        <div className="card" style={{marginTop:10}}>
-          <div style={{fontSize:13,fontWeight:800,color:C.text,marginBottom:10}}>כלים מהירים</div>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:8}}>
-            {[{Icon:Scale,label:'זכויות',act:()=>setShowCalcResult(true)},{Icon:Calculator,label:'שכר',act:()=>setShowCalcResult(true)},{Icon:GraduationCap,label:'השתלמויות',act:()=>setShowTrainings(true)}].map((t,i)=>(
-              <div key={i} style={{background:'#f0f5fb',borderRadius:12,padding:'11px 6px',textAlign:'center',cursor:'pointer'}} onClick={t.act}>
-                <div style={{display:'flex',justifyContent:'center',marginBottom:5}}><t.Icon size={20} color={C.blue}/></div>
-                <div style={{fontSize:12,fontWeight:700,color:C.text}}>{t.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </div>
@@ -376,8 +417,9 @@ const [selectedDay] = useState('א׳');
                     </div>
                     <div style={{textAlign:'left',flexShrink:0}}><div style={{fontSize:10,color:C.textLight}}>{m.date}</div><div style={{fontSize:10,color:C.textLight}}>{m.time}</div></div>
                   </div>
-                  {m.img && <div style={{background:isFb?C.fbLight:isIg?C.igLight:C.blueLight,borderRadius:9,height:60,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:7}}>{isFb?<Megaphone size={28} color={C.fb}/>:isIg?<MessageCircle size={28} color={C.ig}/>:<Building2 size={28} color={C.blue}/>}</div>}
-                  <div style={{fontSize:12,color:C.textMid,lineHeight:1.55}}>{m.body}</div>
+                  {m.imgSrc && <div style={{width:'100%',aspectRatio:'1',borderRadius:9,overflow:'hidden',marginBottom:7}}><img src={m.imgSrc} alt="" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/></div>}
+                  {m.img && !m.imgSrc && <div style={{background:isFb?C.fbLight:isIg?C.igLight:C.blueLight,borderRadius:9,height:60,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:7}}>{isFb?<Megaphone size={28} color={C.fb}/>:isIg?<MessageCircle size={28} color={C.ig}/>:<Building2 size={28} color={C.blue}/>}</div>}
+                  <div style={{fontSize:12,color:C.textMid,lineHeight:1.55,display:'-webkit-box',WebkitLineClamp:3,WebkitBoxOrient:'vertical',overflow:'hidden'}}>{m.body}</div>
                   {(m.likes||m.comments) && <div style={{display:'flex',gap:12,marginTop:7,paddingTop:7,borderTop:`1px solid ${C.border}`}}>
                     {m.likes && <span style={{fontSize:11,color:C.textLight,display:'inline-flex',alignItems:'center',gap:3}}><ThumbsUp size={11}/> {m.likes}</span>}
                     {m.comments && <span style={{fontSize:11,color:C.textLight,display:'inline-flex',alignItems:'center',gap:3}}><MessageCircle size={11}/> {m.comments}</span>}
@@ -396,8 +438,9 @@ const [selectedDay] = useState('א׳');
     return <div>
       <div className="page-hdr"><button className="back-btn" onClick={()=>setSelectedMsg(null)}>→</button><span style={{fontSize:14,fontWeight:800,color:C.text}}>{m.title}</span></div>
       <div className="scr" style={{padding:'16px 17px 40px'}}>
-        {m.img && <div style={{background:isFb?C.fbLight:isIg?C.igLight:C.blueLight,borderRadius:14,height:140,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:14}}>{isFb?<Megaphone size={52} color={C.fb}/>:isIg?<MessageCircle size={52} color={C.ig}/>:<Building2 size={52} color={C.blue}/>}</div>}
-        <p style={{fontSize:15,lineHeight:1.7,color:C.text}}>{m.body}</p>
+        {m.imgSrc && <div style={{width:'100%',aspectRatio:'1',borderRadius:14,overflow:'hidden',marginBottom:14}}><img src={m.imgSrc} alt="" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/></div>}
+        {m.img && !m.imgSrc && <div style={{background:isFb?C.fbLight:isIg?C.igLight:C.blueLight,borderRadius:14,height:140,display:'flex',alignItems:'center',justifyContent:'center',marginBottom:14}}>{isFb?<Megaphone size={52} color={C.fb}/>:isIg?<MessageCircle size={52} color={C.ig}/>:<Building2 size={52} color={C.blue}/>}</div>}
+        <p style={{fontSize:15,lineHeight:1.7,color:C.text,whiteSpace:'pre-line'}}>{m.body}</p>
         <div style={{marginTop:12,fontSize:12,color:C.textLight}}>{m.date} בשעה {m.time}</div>
         {m.urgent && <div style={{marginTop:14,background:C.redLight,borderRadius:12,padding:'12px 14px'}}><div style={{fontSize:13,fontWeight:700,color:C.red,display:'flex',alignItems:'center',gap:6}}><AlertCircle size={14}/> הודעה זו מסומנת כדחופה</div></div>}
         <button className="btn-main" style={{marginTop:16}} onClick={()=>showToast('פותח במקור...')}>צפה בפוסט המקורי ↗</button>
@@ -426,6 +469,29 @@ const [selectedDay] = useState('א׳');
           <div className="card" style={{padding:10}}>
             {todayItems.map((ev,i)=>{const ts=typeStyle[ev.type]||typeStyle.lesson;return<div key={ev.id} style={{display:'flex',gap:9,padding:'9px 6px',borderBottom:i<todayItems.length-1?`1px solid ${C.border}`:'none'}}><div style={{minWidth:40}}><div style={{fontSize:12,fontWeight:800,color:C.textMid}}>{ev.time}</div><div style={{fontSize:10,color:C.textLight}}>{ev.end}</div></div><div style={{width:3,borderRadius:2,background:ts.color,minHeight:34,flexShrink:0}}/><div style={{flex:1,background:ts.bg,borderRadius:9,padding:'7px 11px'}}><div style={{fontSize:13,fontWeight:800,color:ts.color,display:'flex',alignItems:'center',gap:5}}><ts.Icon size={13} color={ts.color}/> {ev.title}</div>{ev.place&&<div style={{fontSize:11,color:C.textLight,marginTop:1,display:'flex',alignItems:'center',gap:3}}><MapPin size={10}/> {ev.place}</div>}</div></div>;})}
           </div>
+        </div>}
+        {calView==='week' && <div>
+          {weekItems.map((wd,wi)=>(
+            <div key={wi} style={{marginBottom:12}}>
+              <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:6}}>
+                <div style={{width:34,height:34,borderRadius:10,background:wd.today?C.blue:'#f0f4f8',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                  <span style={{fontSize:9,fontWeight:700,color:wd.today?'rgba(255,255,255,0.8)':C.textLight,lineHeight:1}}>{wd.day}</span>
+                  <span style={{fontSize:13,fontWeight:800,color:wd.today?'white':C.text,lineHeight:1.2}}>{wd.date}</span>
+                </div>
+                {wd.items.length===0 && <span style={{fontSize:12,color:C.textLight}}>אין אירועים</span>}
+              </div>
+              {wd.items.length>0 && <div className="card" style={{padding:8}}>
+                {wd.items.map((ev,i)=>{const ts=typeStyle[ev.type]||typeStyle.lesson;return<div key={ev.id} style={{display:'flex',gap:8,padding:'7px 4px',borderBottom:i<wd.items.length-1?`1px solid ${C.border}`:'none'}}>
+                  <div style={{minWidth:38}}><div style={{fontSize:11,fontWeight:800,color:C.textMid}}>{ev.time}</div><div style={{fontSize:10,color:C.textLight}}>{ev.end}</div></div>
+                  <div style={{width:3,borderRadius:2,background:ts.color,minHeight:28,flexShrink:0}}/>
+                  <div style={{flex:1,background:ts.bg,borderRadius:8,padding:'5px 9px'}}>
+                    <div style={{fontSize:12,fontWeight:800,color:ts.color,display:'flex',alignItems:'center',gap:4}}><ts.Icon size={11} color={ts.color}/> {ev.title}</div>
+                    {ev.place&&<div style={{fontSize:10,color:C.textLight,marginTop:1,display:'flex',alignItems:'center',gap:2}}><MapPin size={9}/> {ev.place}</div>}
+                  </div>
+                </div>;})}
+              </div>}
+            </div>
+          ))}
         </div>}
         {calView==='month' && <div className="card">
           <div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:3,marginBottom:5}}>
@@ -622,6 +688,118 @@ const [selectedDay] = useState('א׳');
       </div>
     </div>
   );
+
+  const renderRights = () => {
+    const sections = [
+      {id:1, title:'פרק 1: הארגון', content:[
+        {type:'p', text:'ארגון המורים בבתי הספר העל-יסודיים ובמכללות נוסד בשנת 1958. הוא מהווה את הגוף המאגד את כלל המורים במערכת החינוך העל-יסודי, הסמינרים והמכללות.'},
+        {type:'h3', text:'מטרות הארגון'},
+        {type:'ul', items:['מתן הגנה מקצועית לעובד הוראה ושיפור תנאי עבודתו ושכרו','העלאת הרמה החינוכית ורמת הלמידה במוסדות החינוך העל-יסודי']},
+        {type:'h3', text:'מבנה הארגון'},
+        {type:'ul', items:['הוועידה הארצית – המוסד העליון, נבחרת בבחירות אישיות וחשאיות','המועצה (53 חברים) – הגוף העליון בין ועידה לועידה; בוחרת את יו"ר ההנהלה ו-8 חברי הנהלה','ההנהלה הארצית – 9 חברים; מרכזים את הפעולות בתחומים: מינהל, פנסיה, קרנות השתלמות, כספים ועוד','ועדת ביקורת – מבקרת את הפעילות הכספית והמנהלית ומגישה דוחות שנתיים','בית דין חברים – דן בסכסוכים בין חברים ובהפרות משמעת','14 סניפים ברחבי הארץ, מנוהלים ע"י מזכירי הסניפים']},
+        {type:'h3', text:'ועד המורים בבית הספר'},
+        {type:'ul', items:['נבחר בבחירות אישיות וחשאיות (אחת לשנה או לשנתיים); 3–5 נבחרים; מורים קבועים בלבד','פועל כגוף מקשר בין המורים ומוסדות הארגון','אינו רשאי להכריז על סכסוך עבודה או לחתום הסכמי עבודה – סמכות זו שמורה להנהלה הארצית','רשאי לגבות מסים, לקבל דמי שתייה (8.20 ₪/חודש/מורה), ולארגן פעילויות תרבות']},
+      ]},
+      {id:2, title:'פרק 2: קבלת עבודה והפסקתה', content:[
+        {type:'h3', text:'כניסה לעבודה ורישיון הוראה'},
+        {type:'ul', items:['בקבלה לעבודה יש לדרוש כתב מינוי הכולל: היקף משרה, תנאי עבודה, ימי עבודה ותפקידים','רישיון הוראה קבוע – לבעלי תואר אקדמי ראשון + השכלה פדגוגית; מוגש לאגף כוח אדם','רישיון הוראה זמני – ניתן לשלוש השנים הראשונות לעבודה, על סמך פניית המנהל']},
+        {type:'h3', text:'תקופת ניסיון וקביעות'},
+        {type:'ul', items:['שנה ראשונה – ניסיון; ניתן לפטר ללא הנמקה','שנה שנייה (לבעל רישיון קבוע) – פיטורים רק בהמלצת 2 מפקחים שביקרו לפחות 6 שיעורים','קביעות בחטיבה העליונה – לאחר 2 שנות עבודה ללא פיטורים (לבעל רישיון קבוע)','קביעות ללא רישיון קבוע – לאחר 3 שנות עבודה ללא פיטורים']},
+        {type:'h3', text:'נוהלי פיטורים'},
+        {type:'ul', items:['הודעת פיטורים – בכתב עד 31 במאי; הפיטורים נכנסים לתוקף ב-1 בספטמבר','חובה לקיים שימוע לפני פיטורים','3 סוגי פיטורים למורה קבוע – תקציביים, משמעתיים, פדגוגיים; כולם מצריכים ועדה פריטטית','פיטורים פדגוגיים – תהליך של שנתיים, כולל "אזהרת מנכ"ל" בשנה הראשונה','אין לפטר עובדת הוראה בהיריון ללא הליך מיוחד ואישור שר העבודה','אין לפטר עובדת העוברת טיפולי פוריות']},
+        {type:'h3', text:'הפחתת שעות ופיצויי פיטורים'},
+        {type:'ul', items:['אין להפחית שעות באמצע שנת לימודים (גם לא ממורה לא קבוע)','אין להפחית שעות ממורה קבוע ללא מו"מ עם הארגון – לא יאוחר מ-31 במאי','פיצויי פיטורים (100%) מגיעים ל: עובד זמני שפוטר לאחר 12 חודשים, עובד שהתפטר עקב הרעת תנאים מוחשית, עובד קבוע שפוטר','התפטרות עקב הרעת תנאים – להתייעץ עם מזכיר הסניף לפני הגשתה']},
+      ]},
+      {id:3, title:'פרק 3: המשרה', content:[
+        {type:'h3', text:'בסיס המשרה'},
+        {type:'ul', items:["כיתות ז'–י\"ב: 24 שעות שבועיות","כיתות י\"ג–י\"ד: 17–21 שעות שבועיות","מורי של\"ח: 24 ש\"ש; מורי חינוך מבוגרים: 28 ש\"ש"]},
+        {type:'h3', text:'שעות גיל (הנחה בבסיס המשרה)'},
+        {type:'ul', items:['גיל 50 – הנחה של 2 שעות שבועיות','גיל 55 – הנחה נוספת של 2 שעות (סה"כ 4 שעות)','ההנחה חלה גם על מורה במשרה חלקית ועל מי שפרש וחזר להוראה','מורה שהיא גם "מורה-אם" (ילד עד גיל 14) – זכאית לשעות גיל ולתוספת אם במקביל']},
+        {type:'h3', text:'כללי תזמון'},
+        {type:'ul', items:['יום עבודה מתחיל ב-08:00','לא יותר מ-6 שעות הוראה פרונטליות ליום ללא הסכמת המורה','לא יותר מ-3 חלונות (הפסקות פנויות) במשרה מלאה','מורה עד 12 ש"ש – ריכוז ב-2 ימים; 13–16 ש"ש – ריכוז ב-3 ימים']},
+        {type:'h3', text:'עבודה נוספת/פרטית'},
+        {type:'ul', items:['מותרת, בתנאי שאינה בניגוד עניינים עם עבודת ההוראה','בחל"ת חלקי – ניתן לעבוד עד 140% משרה כוללת']},
+      ]},
+      {id:4, title:'פרק 4: השכר ומרכיביו', content:[
+        {type:'h3', text:'מרכיבי השכר העיקריים'},
+        {type:'ul', items:['שכר משולב חדש – לפי דרגה וותק (כולל ותק צבאי)','תוספת תגבור הוראה – סכום שקלי קבוע','תוספות קיבוציות: 3% (מ-2001), 5% (מ-2008)','גמולי השתלמות – עד 24 גמולים (29.7% מהשכר המשולב)','גמול M.A – 5%; גמול דוקטור – 10%','גמולי תפקיד: ייעוץ, חינוך מיוחד, בגרות, מנהל, פיקוח ועוד','תוספת "משרת אם" – 10% למורה-אם (ילד עד גיל 14, משרה 79%+)','קצובת הבראה, דמי נסיעה, דמי טלפון']},
+        {type:'h3', text:'גמול הכנה לבחינות בגרות'},
+        {type:'ul', items:['ניתן לכל כיתה בנפרד ולכל מקצוע בנפרד; אין הגבלה במספר הגמולים','הגמול הוא פנסיוני ומשולם בשנת הבחינה']},
+        {type:'h3', text:'מורה ממלא מקום'},
+        {type:'ul', items:['שכר לפי דרגה + ותק + 24% בגין חלקיות החופש','ממלא מקום עד חודשיים – שכר נמוך יחסית; מעל חודשיים – שכר מלא']},
+      ]},
+      {id:5, title:'פרק 5: שעות עבודה, חופשות וביטוחים', content:[
+        {type:'h3', text:'ימי מחלה'},
+        {type:'ul', items:['מכסה שנתית: בסיס המשרה × 4 (בשעות); עודפים נגררים משנה לשנה','הודעה על העדרות מחלה – חובה ביום הראשון, בתחילת היום','שמירת היריון – יש למצות ימי מחלה לפני מעבר לגמלת ביטוח לאומי','היעדרות בשל מחלת ילד במחלה ממארת – עד 60 יום לשנה','עובד שנפסל לשירות ב-100% נכות – יכול לנצל ימי מחלה מצטברים עד גיל 65']},
+        {type:'h3', text:'חופשת לידה'},
+        {type:'ul', items:['חופשה קצובה בתשלום – כ-26 שבועות','ניתן לפצל את חופשת הלידה; חובה להודיע 4 ימים לפני החזרה','עובדת שאושפזה מעל שבועיים במהלך חופשת הלידה – זכאית להמיר לחופשת מחלה']},
+        {type:'h3', text:'ביטוחים'},
+        {type:'ul', items:['ביטוח תאונות אישיות בטיולים ומסעות – ע"י חב\' ענבל; מכסה מיציאת המורה מביתו','פיצוי שבועי בנכות עבודה – עד 450 דולר/שבוע','ביטוח אובדן כושר עבודה – לחברי קרן "מבטחים החדשה", ללא תשלום נוסף','בגין פגיעה בעבודה – הפרש בין משכורת לדמי פגיעה ישולם ע"י המעסיק עד 26 שבועות']},
+      ]},
+      {id:6, title:'פרק 6: לימודים, השתלמויות וגמולי השתלמות', content:[
+        {type:'ul', items:['כל יחידת גמול השתלמות = 1.2% מהשכר המשולב; ישולם על כל היקף המשרה','מרובי מעסיקים – כל מעסיק משלם גמול בנפרד','לימודים לתואר אקדמי מוכר מזכים בגמול – כולל לימודים בחו"ל','כפל תואר (M.A + B.Ed) מזכה בגמול נוסף','לימודים שהובילו להעלאת דרגה – אינם מזכים בגמול השתלמות במקביל','קרן השתלמות (שבתון): חיסכון מינימלי 6 שנים; מענק 66.6% מהשכר (7 שנים: 77.77%; 8 שנים: 88.88%)','בקשת חל"ת לשבתון – עד 31 במרס; ללא אישור מעסיק – לא ניתן לממש','גיל 55 – אינו נדרש לשבתון ויכול לפדות את הקרן']},
+      ]},
+      {id:7, title:'פרק 7: מנהלים, מפקחים ומדריכים', content:[
+        {type:'ul', items:['גמול ניהול – באחוזים מהשכר המשולב, לפי מספר כיתות','היקף משרת מנהל: 36 ש"ש (1.5 משרה); סגן מנהל: 34 ש"ש','מנהל חטיבת ביניים בבית ספר שש-שנתי – גמול של 85% מגמול מנהל ע"י','מנהל מכללה – גמול מיוחד לפי ותק בניהול: 51.7%–65.2%']},
+      ]},
+      {id:8, title:'פרק 8: קרן השתלמות – תנאי הצטרפות', content:[
+        {type:'ul', items:['זכאים: מורים, מנהלים, מדריכים ומפקחים בדירוג עובדי הוראה על-יסודי','תנאי: לפחות שליש משרה (8 ש"ש) כמשרה יחידה/עיקרית','גיל עד 53 שנה; מעל גיל זה – בכפוף להסכמת המעסיק','תקופת חיסכון מינימלית: 6 שנים (ניתן להאריך ללא הגבלה)','בשנת שבתון – זכאות לדמי לידה; ניתן לתבוע עד שנה מהלידה']},
+      ]},
+      {id:9, title:'פרק 9: פנסיה', content:[
+        {type:'h3', text:'פנסיה תקציבית – תקופות מזכות'},
+        {type:'ul', items:['עבודה בהיקף של לפחות 1/3 משרה','שנת שבתון, חופשת לידה, שעות השתלמות, שירות סדיר צבאי','ניצולי שואה – תוספת 3% לקצבה','עבודה בבתי ספר יהודיים בחו"ל – 0.5% לכל שנת הוראה']},
+        {type:'h3', text:'חישוב הקצבה'},
+        {type:'ul', items:['קצבה = משכורת קובעת × שיעור קצבה (2% לשנה) × חלקיות משרה משוקללת','מקסימום 70% לאחר 35 שנה במשרה מלאה','משכורת קובעת כוללת: שכר משולב, תוספות קיבוציות, גמולי השתלמות, גמולי תפקיד']},
+        {type:'h3', text:'הגבלות בפרישה מוקדמת'},
+        {type:'ul', items:['קצבה + משכורת חדשה לא יעלו על המשכורת הקובעת','בגיל 57–60: הפרש מנוכה מהקצבה במלואו; בגיל 60+: ניכוי חלקי']},
+      ]},
+    ];
+
+    const q = rightsSearch.trim().toLowerCase();
+    const filtered = q
+      ? sections.filter(s => s.title.includes(q) || s.content.some(c => c.text?.includes(q) || c.items?.some(i => i.includes(q))))
+      : sections;
+
+    const renderBlock = (block, i) => {
+      if (block.type==='p') return <p key={i} style={{fontSize:13,color:C.textMid,lineHeight:1.7,margin:'0 0 10px'}}>{block.text}</p>;
+      if (block.type==='h3') return <div key={i} style={{fontSize:13,fontWeight:800,color:C.text,margin:'14px 0 6px',fontFamily:"'Assistant',sans-serif"}}>{block.text}</div>;
+      if (block.type==='ul') return <ul key={i} style={{margin:'0 0 4px',paddingRight:18,paddingLeft:0}}>{block.items.map((item,j)=><li key={j} style={{fontSize:13,color:C.textMid,lineHeight:1.75,paddingBottom:2}}>{item}</li>)}</ul>;
+      return null;
+    };
+
+    return (
+      <div>
+        <div className="page-hdr">
+          <button className="back-btn" onClick={()=>{setShowRights(false);setRightsSearch('');}}>→</button>
+          <span style={{fontSize:15,fontWeight:800,color:C.text}}>זכויות המורה</span>
+        </div>
+        <div style={{position:'sticky',top:0,background:'white',zIndex:10,padding:'10px 16px',borderBottom:`1px solid ${C.border}`}}>
+          <input
+            className="inp"
+            type="text"
+            placeholder="חיפוש בתוך המדריך..."
+            value={rightsSearch}
+            onChange={e=>setRightsSearch(e.target.value)}
+            style={{width:'100%',boxSizing:'border-box'}}
+          />
+        </div>
+        <div className="scr" style={{padding:'14px 16px 40px'}}>
+          <div style={{background:`linear-gradient(135deg,${C.blueLight},white)`,borderRadius:14,padding:'14px 16px',marginBottom:14,border:`1px solid ${C.border}`}}>
+            <div style={{fontSize:18,fontWeight:900,color:C.blue,fontFamily:"'Ploni','Assistant',sans-serif",marginBottom:4}}>מדריך לזכויות המורה</div>
+            <div style={{fontSize:12,color:C.textMid}}>ארגון המורים בבתי הספר העל-יסודיים, בסמינרים ובמכללות</div>
+          </div>
+          {filtered.length===0 && <div style={{textAlign:'center',color:C.textLight,fontSize:13,marginTop:40}}>לא נמצאו תוצאות</div>}
+          {filtered.map(section=>(
+            <div key={section.id} className="card" style={{marginBottom:12}}>
+              <div style={{fontSize:15,fontWeight:900,color:C.blue,fontFamily:"'Ploni','Assistant',sans-serif",marginBottom:10,paddingBottom:8,borderBottom:`1px solid ${C.border}`}}>{section.title}</div>
+              {section.content.map((block,i)=>renderBlock(block,i))}
+            </div>
+          ))}
+          <div style={{fontSize:11,color:C.textLight,textAlign:'center',marginTop:8,lineHeight:1.6}}>המידע מבוסס על מדריך לזכויות המורה – ארגון המורים בבתי הספר העל-יסודיים, בסמינרים ובמכללות</div>
+        </div>
+      </div>
+    );
+  };
 
   const renderCalcResult = () => (
     <div>
